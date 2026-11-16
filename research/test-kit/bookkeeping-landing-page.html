@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year-End Books Rescue for DTC Brands</title>
+<style>
+  :root{
+    --ink:#14201f;
+    --muted:#5c6b68;
+    --line:#dfe7e4;
+    --paper:#f6faf8;
+    --card:#ffffff;
+    --deep:#0f3d36;
+    --deep-2:#0a2b26;
+    --mint:#dff1e9;
+    --mint-2:#bfe3d5;
+    --amber:#b7791f;
+    --ok:#246b4e;
+    --shadow:0 18px 50px rgba(15,61,54,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.02em}
+  .mark{width:34px;height:34px;border-radius:10px;background:var(--deep);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:750}
+  .nav a.cta{font-size:14px;text-decoration:none;background:var(--deep);color:#fff;padding:10px 16px;border-radius:999px;font-weight:650}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;padding:56px 0 44px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--deep);background:var(--mint);padding:7px 12px;border-radius:999px;margin-bottom:20px}
+  h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.035em;margin:0 0 18px;font-weight:780}
+  h1 em{font-style:normal;color:var(--deep)}
+  .lede{font-size:18px;color:var(--muted);max-width:56ch;margin:0 0 26px}
+  .hero-points{display:grid;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+  .hero-points li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+  .tick{flex:0 0 20px;height:20px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:11px;margin-top:2px}
+  .cta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--deep);color:#fff;text-decoration:none;padding:15px 22px;border-radius:999px;font-weight:650;border:0;font-size:15px;cursor:pointer;transition:transform .15s ease,background .15s ease}
+  .btn:hover{background:var(--deep-2);transform:translateY(-1px)}
+  .small{font-size:13px;color:var(--muted)}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);position:sticky;top:24px}
+  .form-card h2{font-size:20px;letter-spacing:-.02em;margin:0 0 6px}
+  .form-card p{margin:0 0 18px;color:var(--muted);font-size:14px}
+  label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--mint-2);border-color:var(--mint-2)}
+  .form-card .btn{width:100%;margin-top:16px}
+  .fineprint{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 0 44px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat b{display:block;font-size:24px;letter-spacing:-.03em;color:var(--deep)}
+  .stat span{font-size:13px;color:var(--muted)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .section-head{max-width:680px;margin-bottom:30px}
+  .kicker{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px}
+  h3{font-size:18px;letter-spacing:-.01em;margin:0 0 6px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .num{width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--deep);display:grid;place-items:center;font-weight:750;font-size:14px;margin-bottom:14px}
+  .list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+  .list li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .list b{display:block;font-size:15px;margin-bottom:2px}
+  .list p{margin:0;color:var(--muted);font-size:14px}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+  .price.featured{border:2px solid var(--deep);box-shadow:var(--shadow)}
+  .price h3{font-size:20px;margin-bottom:4px}
+  .price .amount{font-size:32px;font-weight:800;letter-spacing:-.04em;margin:12px 0 2px}
+  .price .amount span{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .price ul{margin:16px 0 22px;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+  .price li:before{content:"+";color:var(--ok);font-weight:800;margin-right:8px}
+  .price .btn{margin-top:auto;width:100%}
+  .guarantee{background:var(--deep);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+  .guarantee h2{color:#fff;margin-bottom:8px}
+  .guarantee p{color:#d8ebe4;margin:0;font-size:15px}
+  .seal{width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.35;padding:20px;margin-left:auto;color:#fff}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:650;padding:16px 0;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  details p{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .foot{padding:34px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .toast{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#eaf4ee;color:#235c41;font-size:13px}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:30px;padding-top:30px}
+    .form-card{position:static}
+    .strip,.grid-3,.price-grid{grid-template-columns:1fr}
+    .guarantee{grid-template-columns:1fr}
+    .seal{margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <div class="brand"><div class="mark">YE</div><span>Year-End Books Rescue</span></div>
+    <a class="cta" href="#check">Get the $299 check</a>
+  </nav>
+
+  <main class="hero">
+    <div>
+      <div class="eyebrow">For Shopify and Amazon brands using Klarna, Afterpay, Faire, or Loop Returns</div>
+      <h1>Your payouts do not match your books. The long-tail gateways are why.</h1>
+      <p class="lede">We reconcile Klarna, Afterpay, Faire, Loop Returns, Shopify, Amazon, and Stripe to QuickBooks or Xero. Fixed fee. 14 days. You keep your ledger.</p>
+      <ul class="hero-points">
+        <li><span class="tick">1</span><span>Map every payout, fee, refund, and reserve to the right account.</span></li>
+        <li><span class="tick">2</span><span>Fix duplicate transactions, uncategorized expenses, inventory, and cost of goods sold.</span></li>
+        <li><span class="tick">3</span><span>Hand your CPA a clean file before tax season, not a folder of CSV files.</span></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="#check">Start with a $299 books check</a>
+        <span class="small">48-hour turnaround. Credited toward the cleanup.</span>
+      </div>
+    </div>
+
+    <div class="form-card" id="check">
+      <h2>Find out what is wrong before you pay for a cleanup</h2>
+      <p>We review your last 3 months, list the specific problems, and quote a fixed cleanup price. No hourly surprises.</p>
+      <form id="check-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <label for="brand">Brand name</label>
+        <input id="brand" name="brand" required>
+        <label for="store">Store URL</label>
+        <input id="store" name="store" type="url" placeholder="https://" required>
+        <label for="revenue">Annual revenue</label>
+        <select id="revenue" name="revenue">
+          <option>$1M to $3M</option>
+          <option>$3M to $5M</option>
+          <option>$5M to $10M</option>
+          <option>$10M to $20M</option>
+          <option>$20M or more</option>
+        </select>
+        <label for="software">Accounting software</label>
+        <select id="software" name="software">
+          <option>QuickBooks Online</option>
+          <option>Xero</option>
+          <option>Both</option>
+          <option>Other</option>
+          <option>Not sure</option>
+        </select>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="problem">What is the biggest mess right now?</label>
+        <textarea id="problem" name="problem" rows="3" placeholder="Late months, payout mismatch, inventory, tax notice..."></textarea>
+        <button class="btn" type="submit">Book the $299 check</button>
+        <div class="fineprint">We use read-only access and a signed NDA. We do not file taxes or give legal advice. Replace this form action with your Tally or Formspree endpoint before launch.</div>
+        <div class="toast" id="toast">Thanks. Your request is queued. Replace this form action with your Tally or Formspree endpoint before launch.</div>
+      </form>
+    </div>
+  </main>
+
+  <div class="strip">
+    <div class="stat"><b>10 hours</b><span>one $400k e-commerce owner spent on a single month-end close. Reddit, February 2026.</span></div>
+    <div class="stat"><b>$40,000+</b><span>penalties and underpaid estimates reported by one Bench customer. Trustpilot, November 2026.</span></div>
+    <div class="stat"><b>18 months</b><span>one Bench customer's books were still unfinished. Trustpilot, November 2025.</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The mess</p>
+      <h2>E-commerce books break in the same six places.</h2>
+      <p class="lede" style="margin-bottom:0">A normal bookkeeper sees one bank account. An e-commerce brand has a bank account, a payment processor, a marketplace, a sales channel, refunds, chargebacks, inventory, sales tax, and a pile of buy-now-pay-later and returns processors. The numbers rarely match on the first try.</p>
+    </div>
+    <ul class="list">
+      <li><div class="num">1</div><div><b>Payouts do not match sales</b><p>Shopify, Amazon, and Stripe hold fees, refunds, and reserves. The bank deposit is not revenue. If nobody maps the difference, the books are wrong every month.</p></div></li>
+      <li><div class="num">2</div><div><b>The long-tail gateways</b><p>Klarna, Afterpay, Faire, and Loop Returns settle on their own schedule, net of fees and refunds. A2X and Link My Books cover the common channels. The long tail still lands in a spreadsheet.</p></div></li>
+      <li><div class="num">3</div><div><b>Duplicate and uncategorized transactions</b><p>The same sale gets recorded twice, or 400 small charges sit in "ask my accountant." The close takes hours and the reports are useless.</p></div></li>
+      <li><div class="num">4</div><div><b>Inventory and cost of goods sold</b><p>Inventory is bought in one month, sold in another, and written off later. A simple cash-basis export hides the margin.</p></div></li>
+      <li><div class="num">5</div><div><b>Sales tax and marketplace fees</b><p>Marketplace collected tax, refunded tax, and fees all hit different accounts. A missed filing becomes a penalty.</p></div></li>
+      <li><div class="num">6</div><div><b>Owner draws and loans</b><p>Personal spending mixes with business spending. The balance sheet stops making sense, and the tax return becomes a guess.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The check</p>
+      <h2>A $299 review that tells you exactly what to fix.</h2>
+      <p class="lede" style="margin-bottom:0">You do not need a full cleanup to start. You need a clear list, a fixed quote, and a second opinion before tax season.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="num">1</div><h3>Send read-only access</h3><p>QuickBooks or Xero, plus a Shopify or Amazon payout export. We sign an NDA and use view-only access.</p></div>
+      <div class="card"><div class="num">2</div><h3>We review 3 months</h3><p>We check reconciliation, long-tail gateways, duplicates, inventory, sales tax, and the balance sheet. We list every problem we find.</p></div>
+      <div class="card"><div class="num">3</div><h3>You get a fixed quote</h3><p>A 30-minute call and a one-page report. If you hire us for the cleanup, the $299 comes off the price.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Pricing</p>
+      <h2>Fixed fees. No hourly surprises.</h2>
+      <p class="lede" style="margin-bottom:0">The cleanup price depends on how many months are behind and how many sales channels you run. You get the number after the $299 check, before any work starts.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price">
+        <h3>Books check</h3>
+        <div class="amount">$299 <span>one time</span></div>
+        <ul>
+          <li>3-month review</li>
+          <li>Problem list</li>
+          <li>Fixed cleanup quote</li>
+          <li>30-minute call</li>
+          <li>Credited toward cleanup</li>
+        </ul>
+        <a class="btn" href="#check">Book the check</a>
+      </div>
+      <div class="price featured">
+        <h3>Cleanup</h3>
+        <div class="amount">$2,500+ <span>fixed quote</span></div>
+        <ul>
+          <li>Up to 12 months of books</li>
+          <li>Shopify, Amazon, Stripe, PayPal</li>
+          <li>Inventory and COGS</li>
+          <li>14-day turnaround</li>
+          <li>CPA-ready file</li>
+        </ul>
+        <a class="btn" href="#check">Get a quote</a>
+      </div>
+      <div class="price">
+        <h3>Monthly close</h3>
+        <div class="amount">$750+ <span>per month</span></div>
+        <ul>
+          <li>Monthly reconciliation</li>
+          <li>Payout and fee mapping</li>
+          <li>Management report</li>
+          <li>CPA handoff</li>
+          <li>Cancel with 30 days notice</li>
+        </ul>
+        <a class="btn" href="#check">Talk about monthly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="guarantee">
+      <div>
+        <h2>The quote is the price.</h2>
+        <p>If we missed a material part of the scope during the check, we eat the extra hours. You do not get a surprise invoice halfway through. If we cannot fix the file, you do not pay for the cleanup.</p>
+      </div>
+      <div class="seal">Fixed fee<br>14-day turnaround<br>CPA-ready</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Questions</p>
+      <h2>What founders ask before they hand over the books</h2>
+    </div>
+    <details><summary>Do you replace A2X or Link My Books?</summary><p>No. Those tools are good at the common channels. We fill the gap they leave: Klarna, Afterpay, Faire, Loop Returns, and the historical months that fall outside their import window. You keep the tools that work.</p></details>
+    <details><summary>Do you replace my CPA?</summary><p>No. We prepare the books and the supporting schedules. Your CPA files the return and gives tax advice. We work with your CPA, or we can introduce you to one.</p></details>
+    <details><summary>What do you need from me?</summary><p>Read-only access to QuickBooks or Xero, a Shopify or Amazon payout export, and a 30-minute call about what happened in the business. We do not need your bank login.</p></details>
+    <details><summary>How long does a cleanup take?</summary><p>Most 12-month cleanups take 10 to 14 business days after we receive access. Older books with multiple entities or sales tax notices can take longer. You get the timeline in the quote.</p></details>
+    <details><summary>What if my books are with Bench?</summary><p>Bench shut down and locked customers out in December 2024. Reviews in 2025 and 2026 still show unfinished books. We can migrate the file to QuickBooks or Xero, reconcile the history, and rebuild the monthly close. The check will tell you how bad the file is.</p></details>
+    <details><summary>Is my data safe?</summary><p>We use read-only access, a signed NDA, and a shared folder with two-factor authentication. We do not store bank credentials. Access is removed when the engagement ends.</p></details>
+    <details><summary>Do you work with Amazon sellers outside the US?</summary><p>Yes, if the books are in QuickBooks or Xero and the marketplace reports are in English. We do not file non-US VAT returns ourselves, but we can prepare the schedules for your tax adviser.</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="foot">
+    <span>Year-End Books Rescue. A test offer for DTC brands.</span>
+    <span>Evidence: Reddit smallbusiness, February 2026; Trustpilot Bench reviews, 2025 and 2026. This page is a validation artifact, not a live service.</span>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('check-form');
+  const toast = document.getElementById('toast');
+  form.addEventListener('submit', function (event) {
+    // Replace the action with a Tally or Formspree endpoint before launch.
+    event.preventDefault();
+    toast.style.display = 'block';
+    form.querySelector('button').textContent = 'Request received';
+    form.querySelector('button').disabled = true;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buggle: Wordle for bugs</title>
+<style>
+  :root{
+    --bg:#0b0f0c;
+    --panel:#111712;
+    --line:#243128;
+    --ink:#e9f2e9;
+    --muted:#8fa392;
+    --acid:#b6ff3b;
+    --acid-dim:#7fbf1f;
+    --red:#ff5c4d;
+    --amber:#ffc857;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .top{border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .top .wrap{display:flex;justify-content:space-between;gap:16px;padding:10px 0;flex-wrap:wrap}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acid);margin-right:7px;box-shadow:0 0 12px var(--acid)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;letter-spacing:-.02em;font-size:18px}
+  .mark{width:36px;height:36px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--acid);font-size:13px}
+  nav .cta{font-family:var(--mono);font-size:12px;text-decoration:none;background:var(--acid);color:#0b0f0c;padding:10px 14px;font-weight:700}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start;padding:52px 0 40px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acid);border:1px solid var(--line);display:inline-block;padding:6px 10px;margin-bottom:18px}
+  h1{font-size:clamp(42px,6vw,78px);line-height:.94;letter-spacing:-.055em;margin:0 0 18px;font-weight:850}
+  h1 em{font-style:normal;color:var(--acid)}
+  .lede{font-size:19px;color:var(--muted);max-width:56ch;margin:0 0 24px}
+  .lede b{color:var(--ink)}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acid);color:#0b0f0c;text-decoration:none;padding:15px 20px;font-family:var(--mono);font-size:13px;font-weight:800;border:1px solid var(--acid);cursor:pointer;transition:transform .12s ease,opacity .12s ease}
+  .btn:hover{transform:translateY(-1px);opacity:.9}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .tiny{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .game{background:var(--panel);border:1px solid var(--line);padding:20px;position:relative}
+  .game:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)}
+  .game-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+  .game-head b{color:var(--acid)}
+  .code{font-family:var(--mono);font-size:12.5px;line-height:1.75;background:#0a0e0b;border:1px solid var(--line);padding:16px;overflow:auto;white-space:pre;color:#cfe0d0}
+  .code .ln{color:#43584a;user-select:none;display:inline-block;width:24px}
+  .code .bad{background:rgba(255,92,77,.14);display:block}
+  .code .bad:hover{background:rgba(255,92,77,.24);cursor:pointer}
+  .code .ok{color:var(--acid)}
+  .code .str{color:var(--amber)}
+  .code .kw{color:#8fd3ff}
+  .timer{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .timer b{color:var(--ink);font-size:16px}
+  .choices{display:grid;gap:8px}
+  .choice{text-align:left;background:#0a0e0b;border:1px solid var(--line);color:var(--ink);padding:12px 14px;font-family:var(--mono);font-size:12px;cursor:pointer;transition:border-color .12s ease,background .12s ease}
+  .choice:hover{border-color:var(--acid);background:#0e150f}
+  .choice.correct{border-color:var(--acid);background:rgba(182,255,59,.08)}
+  .choice.wrong{border-color:var(--red);background:rgba(255,92,77,.08)}
+  .result{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--muted);min-height:18px}
+  .result b{color:var(--acid)}
+  .share{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:none}
+  .share .card{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink);background:#0a0e0b;border:1px solid var(--line);padding:14px}
+  .share .card .big{color:var(--acid);font-size:22px;font-weight:800;letter-spacing:-.03em}
+  .share .card .grid{letter-spacing:2px;color:var(--acid);margin:8px 0}
+  .share .btn{width:100%;margin-top:10px;font-size:12px;padding:11px}
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:9px 0;background:var(--panel)}
+  .strip .inner{display:inline-block;animation:scroll 30s linear infinite}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  section{padding:62px 0;border-bottom:1px solid var(--line)}
+  .section-head{max-width:720px;margin-bottom:32px}
+  .kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acid);margin:0 0 10px}
+  h2{font-size:clamp(30px,4.2vw,50px);line-height:1.02;letter-spacing:-.045em;margin:0 0 14px;font-weight:850}
+  h3{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);padding:22px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .num{font-family:var(--mono);font-size:11px;color:var(--acid);border:1px solid var(--line);display:inline-block;padding:3px 7px;margin-bottom:14px}
+  .compare{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel);font-size:14px}
+  .compare th,.compare td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .compare th{background:#0a0e0b;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+  .compare tr:last-child td{border-bottom:0}
+  .bad{color:var(--red);font-weight:700}
+  .good{color:var(--acid);font-weight:700}
+  .price{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .plan{background:var(--panel);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+  .plan.featured{border-color:var(--acid)}
+  .plan h3{font-size:18px}
+  .amount{font-size:36px;font-weight:850;letter-spacing:-.04em;line-height:1;margin:12px 0 4px}
+  .amount span{font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted)}
+  .plan ul{margin:16px 0 22px;padding:0;list-style:none;display:grid;gap:8px;font-size:13px;color:var(--muted)}
+  .plan li:before{content:">";font-family:var(--mono);margin-right:8px;color:var(--acid)}
+  .plan .btn{margin-top:auto;width:100%;font-size:12px;padding:12px}
+  details{background:var(--panel);border:1px solid var(--line);padding:0 18px;margin-bottom:8px}
+  summary{cursor:pointer;font-weight:650;padding:15px 0;list-style:none;font-size:14px}
+  summary::-webkit-details-marker{display:none}
+  details p{margin:0 0 15px;color:var(--muted);font-size:13px}
+  .cta{background:var(--acid);color:#0b0f0c;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+  .cta h2{color:#0b0f0c;margin-bottom:8px}
+  .cta p{margin:0;font-size:15px;color:#1c2a12}
+  .cta .btn{background:#0b0f0c;color:var(--acid);border-color:#0b0f0c;justify-self:end}
+  .foot{padding:28px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:30px;padding-top:32px}
+    .grid-3,.price{grid-template-columns:1fr}
+    .cta{grid-template-columns:1fr;padding:28px}
+    .cta .btn{justify-self:start}
+    h1{font-size:48px}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <span><span class="dot"></span>Daily bug #012 · 1,284 players today</span>
+    <span>No signup · 60 seconds · One bug</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav>
+    <div class="brand"><div class="mark">&gt;_</div><span>buggle</span></div>
+    <a class="cta" href="#play">Play today's bug</a>
+  </nav>
+
+  <main class="hero" id="play">
+    <div>
+      <div class="eyebrow">Wordle for bugs</div>
+      <h1>Find the bug before <em>the AI does</em>.</h1>
+      <p class="lede">One real bug in AI-generated code. <b>60 seconds.</b> Three choices. A daily streak you will want to share. Then see if you beat Claude on the same bug.</p>
+      <div class="actions">
+        <a class="btn" href="#game">Play today's bug</a>
+        <a class="btn ghost" href="#companies">Hire from the leaderboard</a>
+      </div>
+      <p class="tiny" style="margin-top:14px">Free. No account. Your streak is stored in your browser.</p>
+    </div>
+
+    <div class="game" id="game">
+      <div class="game-head"><span>Daily bug #012</span><b>60s</b></div>
+      <pre class="code"><span class="ln">1</span><span class="kw">export async function</span> getUser(req, res) {
+<span class="ln">2</span>  <span class="kw">const</span> user = <span class="kw">await</span> db.user.findUnique({
+<span class="ln">3</span>    where: { id: req.query.id }
+<span class="ln">4</span>  });
+<span class="ln">5</span>  <span class="kw">if</span> (!user) <span class="kw">return</span> res.status(404).json({ error: <span class="str">'Not found'</span> });
+<span class="ln">6</span>  <span class="kw">return</span> res.json(user);
+<span class="ln">7</span>}</pre>
+      <div class="timer"><span>Time left</span><b id="clock">60</b><span id="streak">Streak: 4</span></div>
+      <div class="choices" id="choices">
+        <button class="choice" data-correct="false">Line 2: the query should use `findFirst`</button>
+        <button class="choice" data-correct="true">Line 5: it returns the full user object, including the password hash</button>
+        <button class="choice" data-correct="false">Line 3: `req.query.id` should be a number</button>
+      </div>
+      <div class="result" id="result">Pick the line that is the real bug.</div>
+      <div class="share" id="share">
+        <div class="card">
+          <div class="big">Buggle #012 · 34s</div>
+          <div>Found it on the first try.</div>
+          <div class="grid">🟩🟩🟩</div>
+          <div>Streak: 5 · Top 8% today</div>
+        </div>
+        <button class="btn" onclick="navigator.clipboard && navigator.clipboard.writeText('Buggle #012 · 34s · 🟩🟩🟩 · Streak 5 · buggle.dev')">Copy share card</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="strip"><div class="inner">ONE BUG A DAY · 60 SECONDS · NO SIGNUP · BEAT THE AI · SHARE YOUR STREAK ·&nbsp; ONE BUG A DAY · 60 SECONDS · NO SIGNUP · BEAT THE AI · SHARE YOUR STREAK ·&nbsp;</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The game</p>
+      <h2>Wordle gave you a word. Buggle gives you a real bug.</h2>
+      <p class="lede" style="margin-bottom:0">Every puzzle is a small piece of code with one real bug. Some come from AI-generated pull requests. Some come from production. You get 60 seconds and three choices. Then you see how the AI did.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="num">01</div><h3>One bug a day</h3><p>A new puzzle at midnight UTC. Same bug for everyone. A streak that resets if you miss a day.</p></div>
+      <div class="card"><div class="num">02</div><h3>Human vs AI</h3><p>After you answer, see whether Claude, GPT, or Gemini found the same bug. The leaderboard tracks the humans and the models.</p></div>
+      <div class="card"><div class="num">03</div><h3>Share the streak</h3><p>A compact card with your time, streak, and result. No spoilers. Built for X and LinkedIn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The enemy</p>
+      <h2>LeetCode tests algorithms. Buggle tests the job.</h2>
+      <p class="lede" style="margin-bottom:0">Most engineering interviews test whether you can invert a binary tree. The job is reading someone else's code, finding the bug, and shipping the fix. Buggle is a daily practice ground for that.</p>
+    </div>
+    <table class="compare">
+      <thead><tr><th>What it tests</th><th>LeetCode</th><th>Take-home</th><th>Buggle</th></tr></thead>
+      <tbody>
+        <tr><td>Reading real code</td><td class="bad">Rarely</td><td class="good">Sometimes</td><td class="good">Every day</td></tr>
+        <tr><td>Finding bugs</td><td class="bad">No</td><td class="bad">Rarely</td><td class="good">The whole game</td></tr>
+        <tr><td>Time pressure</td><td class="bad">Artificial</td><td class="bad">Days</td><td class="good">60 seconds</td></tr>
+        <tr><td>Shareable proof</td><td class="bad">No</td><td class="bad">No</td><td class="good">Public streak</td></tr>
+        <tr><td>Cost to candidate</td><td class="bad">Hours</td><td class="bad">Weekend</td><td class="good">60 seconds</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="companies">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">For companies</p>
+      <h2>Stop hiring from resumes. Hire from proof.</h2>
+      <p class="lede" style="margin-bottom:0">Buggle players build a public record of bugs found, time, and accuracy. You can post a private bug from your own codebase and see who finds it fastest. No whiteboard. No take-home. A real signal.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="num">POST</div><h3>Post a private bug</h3><p>Upload a snippet and the correct fix. We turn it into a private challenge for your candidates or your team.</p></div>
+      <div class="card"><div class="num">FILTER</div><h3>Filter by signal</h3><p>Search players by language, streak, accuracy, and speed. See their public Buggle profile, not a keyword-matched resume.</p></div>
+      <div class="card"><div class="num">HIRE</div><h3>Interview the top 10</h3><p>Invite the best players to a paid trial. You see how they debug before you see their CV.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Pricing</p>
+      <h2>Free to play. Paid to hire.</h2>
+    </div>
+    <div class="price">
+      <div class="plan">
+        <h3>Player</h3>
+        <div class="amount">$0 <span>forever</span></div>
+        <ul>
+          <li>Daily bug</li>
+          <li>Streak and share card</li>
+          <li>Human vs AI result</li>
+          <li>Global leaderboard</li>
+        </ul>
+        <a class="btn ghost" href="#play">Play today</a>
+      </div>
+      <div class="plan featured">
+        <h3>Pro</h3>
+        <div class="amount">$9 <span>per month</span></div>
+        <ul>
+          <li>Everything free</li>
+          <li>Archive of 300+ bugs</li>
+          <li>Detailed explanations</li>
+          <li>Public profile for hiring</li>
+          <li>Private practice rooms</li>
+        </ul>
+        <a class="btn" href="#play">Start free trial</a>
+      </div>
+      <div class="plan">
+        <h3>Company</h3>
+        <div class="amount">$499 <span>per month</span></div>
+        <ul>
+          <li>Private bug challenges</li>
+          <li>Candidate scorecards</li>
+          <li>Leaderboard search</li>
+          <li>Team practice league</li>
+          <li>ATS export</li>
+        </ul>
+        <a class="btn ghost" href="#play">Book a demo</a>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:14px">Prices are a hypothesis. The game is the wedge. The hiring product is the business.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Questions</p>
+      <h2>What developers ask before they play</h2>
+    </div>
+    <details><summary>Is this just a Wordle clone?</summary><p>Wordle is a word game. Buggle is a debugging game. The mechanic is familiar on purpose. The content, the human-vs-AI result, and the hiring layer are different.</p></details>
+    <details><summary>Are the bugs real?</summary><p>Every bug is verified with a failing test. Some come from open-source pull requests, some from AI-generated code, some are written by the team. The explanation shows the failing test and the fix.</p></details>
+    <details><summary>Can I cheat by searching the answer?</summary><p>You can, but the timer and the streak make cheating obvious. The leaderboard separates first-try results from reviewed results. The hiring product uses private bugs, so the answer is not public.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. The daily bug is free and your streak is stored in your browser. An account is only needed for the Pro archive or the hiring profile.</p></details>
+    <details><summary>What languages?</summary><p>Start with JavaScript and Python. Add TypeScript, Go, and SQL after the first 100 puzzles. The bug patterns are language-specific but the skill is not.</p></details>
+    <details><summary>Why would a company pay?</summary><p>Because a 60-second debugging challenge is a better signal than a keyword-matched resume, and it costs less than a take-home. The leaderboard gives them a pool of proven debuggers.</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta">
+    <div>
+      <h2>One bug. One minute. One streak.</h2>
+      <p>Play today's bug. Share your card. See if you beat the AI. The first 1,000 players get the Pro archive free for a month.</p>
+    </div>
+    <a class="btn" href="#play">Play Buggle #012</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="foot">
+    <span>Buggle. A validation artifact, not a live service.</span>
+    <span>The sample bug is illustrative. The leaderboard is a mockup.</span>
+  </div>
+</div>
+
+<script>
+  const choices = document.querySelectorAll('.choice');
+  const result = document.getElementById('result');
+  const share = document.getElementById('share');
+  const clock = document.getElementById('clock');
+  let seconds = 60;
+  let answered = false;
+  const timer = setInterval(() => {
+    if (answered) return;
+    seconds -= 1;
+    clock.textContent = seconds;
+    if (seconds <= 0) {
+      clearInterval(timer);
+      answered = true;
+      result.innerHTML = 'Time. The bug was <b>line 5</b>: the full user object, including the password hash.';
+      share.style.display = 'block';
+    }
+  }, 1000);
+  choices.forEach(button => {
+    button.addEventListener('click', () => {
+      if (answered) return;
+      answered = true;
+      clearInterval(timer);
+      const correct = button.dataset.correct === 'true';
+      button.classList.add(correct ? 'correct' : 'wrong');
+      if (correct) {
+        result.innerHTML = 'Correct. <b>Line 5</b> leaks the password hash. The query is fine. The type is fine. The response is the bug.';
+      } else {
+        result.innerHTML = 'Not quite. The bug was <b>line 5</b>: the full user object, including the password hash.';
+      }
+      share.style.display = 'block';
+    });
+  });
+</script>
+</body>
+</html>

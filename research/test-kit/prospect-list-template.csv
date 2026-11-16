@@ -1,0 +1,3 @@
+brand,website,owner_name,role,email,linkedin,revenue_estimate,channels,gateways,accounting_software,trigger,current_bookkeeper,notes,audit_date,audit_result
+Example Apparel Co,https://example.com,Jane Doe,Founder,jane@example.com,https://linkedin.com/in/example,$3M to $5M,Shopify + Amazon,"Klarna, Afterpay, Loop Returns",QuickBooks Online,Just raised seed; hiring a finance lead,Bench,"Books 8 months behind; uses A2X for Shopify only",,
+Example Skincare,https://example.org,Sam Lee,COO,sam@example.org,https://linkedin.com/in/example2,$5M to $10M,Shopify + Faire,"Klarna, Faire",Xero,Black Friday spike; CPA asked for clean books,In-house part-time bookkeeper,"Faire payouts not mapped; inventory expensed at purchase",,

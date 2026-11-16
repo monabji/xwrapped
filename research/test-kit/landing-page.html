@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After-Hours Front Desk for Med Spas</title>
+<style>
+  :root{
+    --ink:#1f1b24;
+    --muted:#6b6270;
+    --line:#e8e1ea;
+    --paper:#fbf8f6;
+    --card:#ffffff;
+    --plum:#5b2a4e;
+    --plum-dark:#3f1b36;
+    --rose:#c98b9b;
+    --rose-soft:#f4e6e9;
+    --gold:#b98a4b;
+    --ok:#2f6b4f;
+    --shadow:0 18px 50px rgba(63,27,54,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+  .mark{width:34px;height:34px;border-radius:10px;background:var(--plum);display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
+  .nav a.cta{font-size:14px;text-decoration:none;background:var(--plum);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start;padding:56px 0 44px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--plum);background:var(--rose-soft);padding:7px 12px;border-radius:999px;margin-bottom:20px}
+  h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.035em;margin:0 0 18px;font-weight:750}
+  h1 em{font-style:normal;color:var(--plum)}
+  .lede{font-size:18px;color:var(--muted);max-width:56ch;margin:0 0 26px}
+  .hero-points{display:grid;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+  .hero-points li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+  .tick{flex:0 0 20px;height:20px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:11px;margin-top:2px}
+  .cta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--plum);color:#fff;text-decoration:none;padding:15px 22px;border-radius:999px;font-weight:650;border:0;font-size:15px;cursor:pointer;transition:transform .15s ease, background .15s ease}
+  .btn:hover{background:var(--plum-dark);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--plum);border:1px solid var(--line)}
+  .small{font-size:13px;color:var(--muted)}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);position:sticky;top:24px}
+  .form-card h2{font-size:20px;letter-spacing:-.02em;margin:0 0 6px}
+  .form-card p{margin:0 0 18px;color:var(--muted);font-size:14px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--rose);border-color:var(--rose)}
+  .form-card .btn{width:100%;margin-top:16px}
+  .fineprint{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 0 44px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat b{display:block;font-size:26px;letter-spacing:-.03em;color:var(--plum)}
+  .stat span{font-size:13px;color:var(--muted)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .section-head{max-width:640px;margin-bottom:30px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px}
+  h3{font-size:18px;letter-spacing:-.01em;margin:0 0 6px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .num{width:32px;height:32px;border-radius:50%;background:var(--rose-soft);color:var(--plum);display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:14px}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .flow .card{position:relative}
+  .flow .card:after{content:"";position:absolute;top:50%;right:-12px;width:24px;height:1px;background:var(--line)}
+  .flow .card:last-child:after{display:none}
+  .compare{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  .compare th,.compare td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .compare th{background:var(--rose-soft);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--plum)}
+  .compare tr:last-child td{border-bottom:0}
+  .yes{color:var(--ok);font-weight:700}
+  .no{color:#9a4a4a;font-weight:700}
+  .guarantee{background:var(--plum);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+  .guarantee h2{color:#fff;margin-bottom:8px}
+  .guarantee p{color:#eadfe6;margin:0;font-size:15px}
+  .seal{width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.35;padding:20px;margin-left:auto;color:#fff}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:650;padding:16px 0;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  details p{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .foot{padding:34px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .toast{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#eaf4ee;color:#235c41;font-size:13px}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:30px;padding-top:30px}
+    .form-card{position:static}
+    .strip,.grid-3,.flow{grid-template-columns:1fr}
+    .flow .card:after{display:none}
+    .guarantee{grid-template-columns:1fr}
+    .seal{margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <div class="brand"><div class="mark">AF</div><span>After-Hours Front Desk</span></div>
+    <a class="cta" href="#audit">Get the free audit</a>
+  </nav>
+
+  <main class="hero">
+    <div>
+      <div class="eyebrow">For independent med spas</div>
+      <h1>Your spa misses <em>27%</em> of its calls. That is real money leaving the building.</h1>
+      <p class="lede">We answer the calls your front desk cannot, book the appointment in your existing calendar, and text you a clean summary. Live in 48 hours. No new booking software.</p>
+      <ul class="hero-points">
+        <li><span class="tick">1</span><span>Answers overflow, lunch, evenings, weekends, and holidays.</span></li>
+        <li><span class="tick">2</span><span>Books into Mindbody, Vagaro, or Phorest, so your calendar stays the source of truth.</span></li>
+        <li><span class="tick">3</span><span>Sounds like your spa, discloses that it is an assistant, and hands off anything clinical to your team.</span></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="#audit">Get a free after-hours call audit</a>
+        <span class="small">One 10-minute call. No card. No setup.</span>
+      </div>
+    </div>
+
+    <div class="form-card" id="audit">
+      <h2>See what your phone does at 7pm</h2>
+      <p>Tell us where to send the audit. We call your spa after hours, record what happens, and send you a 2-minute report.</p>
+      <form id="audit-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <label for="spa">Spa name</label>
+        <input id="spa" name="spa" required>
+        <label for="site">Website</label>
+        <input id="site" name="site" type="url" placeholder="https://" required>
+        <label for="system">Booking system</label>
+        <select id="system" name="system">
+          <option>Mindbody</option>
+          <option>Vagaro</option>
+          <option>Phorest</option>
+          <option>Zenoti</option>
+          <option>Mangomint</option>
+          <option>Boulevard</option>
+          <option>Square</option>
+          <option>Other</option>
+          <option>Not sure</option>
+        </select>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="phone">Spa phone number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+        <button class="btn" type="submit">Send me the audit</button>
+        <div class="fineprint">By submitting, you agree that we may call your public business number once after hours. We do not call your personal cell. We do not send marketing texts.</div>
+        <div class="toast" id="toast">Thanks. Your audit is queued. Replace this form action with your Tally or Formspree endpoint before launch.</div>
+      </form>
+    </div>
+  </main>
+
+  <div class="strip">
+    <div class="stat"><b>27%</b><span>of calls to salons, spas, and med spas go unanswered. Zenoti data, October 2026.</span></div>
+    <div class="stat"><b>$527</b><span>average spend per med spa visit. AmSpa 2024 report.</span></div>
+    <div class="stat"><b>65%</b><span>of missed callers are never reconnected. Zenoti data, October 2026.</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The leak</p>
+      <h2>You do not have a lead problem. You have an answering problem.</h2>
+      <p class="lede" style="margin-bottom:0">The phone rings while your esthetician is with a client, while the front desk is checking someone in, and after the door is locked. The caller does not leave a voicemail. They tap the next spa on Google.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="num">1</div><h3>The call rings out</h3><p>At lunch and after 6pm, nobody can pick up. The caller hears a machine and hangs up.</p></div>
+      <div class="card"><div class="num">2</div><h3>The lead goes cold</h3><p>A callback the next morning is too late. The caller already booked with a spa that answered.</p></div>
+      <div class="card"><div class="num">3</div><h3>You never see it</h3><p>There is no transcript and no alert. The lost booking never appears in a report.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2>Live in 48 hours. No migration. No new calendar.</h2>
+    </div>
+    <div class="flow">
+      <div class="card"><div class="num">1</div><h3>Forward the overflow</h3><p>Keep your number. Calls ring your desk first. If nobody picks up within a set time, or the call arrives after hours, it routes to us.</p></div>
+      <div class="card"><div class="num">2</div><h3>We answer and book</h3><p>We use your treatment menu, prices, and policies. We check real openings and put the appointment on your calendar.</p></div>
+      <div class="card"><div class="num">3</div><h3>You get the summary</h3><p>Name, number, treatment, time, and a transcript. Anything clinical or urgent goes to your team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The difference</p>
+      <h2>Most tools answer. We finish the job.</h2>
+      <p class="lede" style="margin-bottom:0">A message is not a booking. A booking link is not a booking. The caller should hang up with a time on the calendar.</p>
+    </div>
+    <table class="compare">
+      <thead><tr><th>What happens</th><th>Voicemail</th><th>Generic AI</th><th>After-Hours Front Desk</th></tr></thead>
+      <tbody>
+        <tr><td>Answers at 7pm</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Knows your menu and prices</td><td class="no">No</td><td class="no">Sometimes</td><td class="yes">Yes</td></tr>
+        <tr><td>Books into your calendar</td><td class="no">No</td><td class="no">Sends a link</td><td class="yes">Yes</td></tr>
+        <tr><td>Hands off clinical questions</td><td class="no">No</td><td class="no">Unclear</td><td class="yes">Yes, by rule</td></tr>
+        <tr><td>You get a transcript</td><td class="no">No</td><td class="yes">Sometimes</td><td class="yes">Yes</td></tr>
+        <tr><td>Setup done for you</td><td class="no">No</td><td class="no">Self-serve</td><td class="yes">Yes, 48 hours</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="guarantee">
+      <div>
+        <h2>Five bookings in 30 days, or the month is free.</h2>
+        <p>We only ask for a monthly fee after you see the first five bookings in your calendar. If we do not hit five, you pay nothing for that month. You can cancel with 14 days notice.</p>
+      </div>
+      <div class="seal">5 booked appointments<br>in 30 days<br>or the month is free</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Questions</p>
+      <h2>What owners ask before they try it</h2>
+    </div>
+    <details><summary>Will my clients know it is an AI?</summary><p>Yes. The assistant says so at the start of the call. In practice, callers care that someone answers and that the booking is correct.</p></details>
+    <details><summary>Do I have to change my booking system?</summary><p>No. We connect to Mindbody, Vagaro, or Phorest. If you use Zenoti, Mangomint, or Boulevard, those platforms already sell their own receptionist, so we will tell you honestly if you do not need us.</p></details>
+    <details><summary>What if the caller asks a medical question?</summary><p>The assistant does not diagnose, recommend a treatment, or give medical advice. It takes the question and routes it to your team with the caller's details.</p></details>
+    <details><summary>Is this HIPAA compliant?</summary><p>We use a HIPAA-eligible voice stack, sign a business associate agreement, and collect only the information needed to book. We do not store clinical notes or payment card data.</p></details>
+    <details><summary>What does it cost?</summary><p>$499 setup, then $399 a month for one location. The setup is waived for the first five pilot spas. Calls and AI usage are included up to 500 minutes a month. Extra minutes are $0.35 each.</p></details>
+    <details><summary>How fast can it go live?</summary><p>Most single-location spas go live in 48 hours after we receive the menu, policies, and calendar access. We test 20 calls with you before the first real caller hears it.</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="foot">
+    <span>After-Hours Front Desk. A test offer for independent med spas.</span>
+    <span>Stats: Zenoti via Tepali, October 2026. AmSpa 2024 report. This page is a validation artifact, not a live service.</span>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('audit-form');
+  const toast = document.getElementById('toast');
+  form.addEventListener('submit', function (event) {
+    // Replace the action with a Tally or Formspree endpoint before launch.
+    // This demo keeps the data local and shows the confirmation state.
+    event.preventDefault();
+    toast.style.display = 'block';
+    form.querySelector('button').textContent = 'Audit requested';
+    form.querySelector('button').disabled = true;
+  });
+</script>
+</body>
+</html>

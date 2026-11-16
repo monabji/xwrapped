@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Growth Employee for Micro-SaaS</title>
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --paper:#f4f1e8;
+    --card:#fffdf7;
+    --line:#1c1c1c;
+    --acid:#c8ff2e;
+    --acid-dark:#9fd600;
+    --muted:#6b665c;
+    --red:#e34b3f;
+    --shadow:8px 8px 0 var(--line);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .top{background:var(--ink);color:var(--paper);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .top .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acid);margin-right:7px;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:2px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;font-size:18px}
+  .mark{width:34px;height:34px;border:2px solid var(--line);background:var(--acid);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:12px;font-weight:700}
+  nav .cta{font-size:14px;text-decoration:none;background:var(--ink);color:var(--paper);padding:11px 16px;font-weight:700;border:2px solid var(--line);box-shadow:4px 4px 0 var(--acid)}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start;padding:56px 0 40px}
+  .eyebrow{display:inline-block;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--acid);border:2px solid var(--line);padding:6px 10px;margin-bottom:18px;font-weight:700}
+  h1{font-size:clamp(40px,6vw,76px);line-height:.96;letter-spacing:-.055em;margin:0 0 20px;font-weight:850}
+  h1 span{background:var(--acid);padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .lede{font-size:19px;color:var(--muted);max-width:56ch;margin:0 0 24px}
+  .lede b{color:var(--ink)}
+  .hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);text-decoration:none;padding:16px 22px;font-weight:750;border:2px solid var(--line);box-shadow:5px 5px 0 var(--acid);cursor:pointer;font-size:15px;transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--acid)}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:5px 5px 0 var(--line)}
+  .tiny{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);letter-spacing:.03em}
+  .board{background:var(--ink);color:var(--paper);border:2px solid var(--line);box-shadow:var(--shadow);padding:24px}
+  .board-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #3a3a3a;padding-bottom:12px;margin-bottom:16px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#bdb8ad}
+  .board-head b{color:var(--acid);font-size:12px}
+  .big{font-size:44px;line-height:1;letter-spacing:-.04em;font-weight:850;color:var(--acid);margin:0 0 4px}
+  .board p{margin:0 0 18px;color:#bdb8ad;font-size:13px}
+  .rows{display:grid;gap:0}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #2c2c2c;font-family:ui-monospace,monospace;font-size:13px}
+  .row span:last-child{color:var(--acid);font-weight:700}
+  .note{font-family:ui-monospace,monospace;font-size:11px;color:#8a857b;margin-top:16px;line-height:1.5}
+  .strip{border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:var(--acid);overflow:hidden;white-space:nowrap;font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 0}
+  .strip .inner{display:inline-block;animation:scroll 28s linear infinite}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  section{padding:64px 0;border-bottom:2px solid var(--line)}
+  .section-head{max-width:720px;margin-bottom:34px}
+  .kicker{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+  h2{font-size:clamp(30px,4.2vw,52px);line-height:1.02;letter-spacing:-.045em;margin:0 0 14px;font-weight:850}
+  h3{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:2px solid var(--line);padding:24px;box-shadow:6px 6px 0 var(--line)}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .num{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;background:var(--acid);border:2px solid var(--line);display:inline-block;padding:3px 7px;margin-bottom:14px}
+  .compare{width:100%;border-collapse:collapse;border:2px solid var(--line);background:var(--card);font-size:15px}
+  .compare th,.compare td{padding:15px 16px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
+  .compare th{background:var(--ink);color:var(--paper);font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .compare tr:last-child td{border-bottom:0}
+  .bad{color:var(--red);font-weight:700}
+  .good{color:var(--acid-dark);font-weight:800}
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .plan{background:var(--card);border:2px solid var(--line);padding:28px;box-shadow:6px 6px 0 var(--line);display:flex;flex-direction:column}
+  .plan.featured{background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--acid)}
+  .plan.featured .muted,.plan.featured li{color:#bdb8ad}
+  .plan h3{font-size:22px}
+  .amount{font-size:46px;font-weight:850;letter-spacing:-.05em;line-height:1;margin:14px 0 4px}
+  .amount span{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
+  .plan.featured .amount span{color:#bdb8ad}
+  .plan ul{margin:18px 0 24px;padding:0;list-style:none;display:grid;gap:9px;font-size:14px;color:var(--muted)}
+  .plan li:before{content:"→";font-family:ui-monospace,monospace;margin-right:8px;color:var(--acid-dark)}
+  .plan .btn{margin-top:auto;width:100%}
+  details{background:var(--card);border:2px solid var(--line);padding:0 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:750;padding:16px 0;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  details p{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .form{background:var(--ink);color:var(--paper);border:2px solid var(--line);box-shadow:var(--shadow);padding:28px;max-width:560px}
+  .form h3{color:var(--paper)}
+  .form p{color:#bdb8ad;font-size:14px;margin:0 0 16px}
+  label{display:block;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 6px;color:#bdb8ad}
+  input,select{width:100%;padding:12px;border:2px solid #3a3a3a;background:#151515;color:var(--paper);font:inherit;font-size:14px}
+  input:focus,select:focus{outline:2px solid var(--acid);border-color:var(--acid)}
+  .form .btn{width:100%;margin-top:16px;background:var(--acid);color:var(--ink);box-shadow:5px 5px 0 #3a3a3a}
+  .toast{display:none;margin-top:12px;padding:12px;background:var(--acid);color:var(--ink);font-family:ui-monospace,monospace;font-size:12px}
+  .foot{padding:30px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:30px;padding-top:34px}
+    .grid-3,.price{grid-template-columns:1fr}
+    h1{font-size:48px}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <span><span class="dot"></span>Live experiment: day 12 of 30</span>
+    <span>Public scoreboard · every number visible</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav>
+    <div class="brand"><div class="mark">GE</div><span>Growth Employee</span></div>
+    <a class="cta" href="#apply">Join the experiment</a>
+  </nav>
+
+  <main class="hero">
+    <div>
+      <div class="eyebrow">For micro-SaaS founders under $10k MRR</div>
+      <h1>Your next growth hire is an <span>AI employee</span>.</h1>
+      <p class="lede">It writes your posts, builds your SEO pages, and finds 50 leads a week. <b>$99 a month.</b> Agencies charge $2,000 and take 30 days to start. This starts tomorrow.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#apply">Get the free 14-day experiment</a>
+        <a class="btn ghost" href="#board">See the scoreboard</a>
+      </div>
+      <p class="tiny" style="margin-top:16px">No card. 10 founders. 30 days. The numbers are public.</p>
+    </div>
+
+    <aside class="board" id="board">
+      <div class="board-head"><span>Live scoreboard</span><b>SAMPLE DATA</b></div>
+      <div class="big">$4,820</div>
+      <p>Revenue influenced across 10 founders in 12 days.</p>
+      <div class="rows">
+        <div class="row"><span>Founders in the experiment</span><span>10</span></div>
+        <div class="row"><span>Posts written and shipped</span><span>214</span></div>
+        <div class="row"><span>Impressions generated</span><span>38,400</span></div>
+        <div class="row"><span>Qualified leads found</span><span>412</span></div>
+        <div class="row"><span>Hours saved per founder</span><span>26</span></div>
+        <div class="row"><span>Average cost per lead</span><span>$0.72</span></div>
+      </div>
+      <div class="note">These are placeholder numbers for the page mockup. The real scoreboard starts when the experiment starts. Every number will link to the source.</div>
+    </aside>
+  </main>
+</div>
+
+<div class="strip"><div class="inner">POSTS · SEO PAGES · LEAD LISTS · INBOX TRIAGE · WEEKLY REPORTS · NO AGENCY RETAINER · $99/MO ·&nbsp; POSTS · SEO PAGES · LEAD LISTS · INBOX TRIAGE · WEEKLY REPORTS · NO AGENCY RETAINER · $99/MO ·&nbsp;</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The job</p>
+      <h2>Three jobs agencies charge $2,000 a month for.</h2>
+      <p class="lede" style="margin-bottom:0">The employee has one job: get a micro-SaaS in front of the right people every day. You approve the work. It does the repetitive part.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="num">01 / CONTENT</div><h3>The content employee</h3><p>Reads your commits, changelog, and support tickets. Writes 3 posts a day in your voice. Queues them for one-click approval.</p></div>
+      <div class="card"><div class="num">02 / SEO</div><h3>The SEO employee</h3><p>Finds 10 long-tail keywords your competitors ignore. Writes one comparison page a week. Adds internal links. Tracks rankings.</p></div>
+      <div class="card"><div class="num">03 / OUTBOUND</div><h3>The outbound employee</h3><p>Builds a list of 50 qualified leads a week from public sources. Writes a personal first line for each. Sends from your inbox, with your approval.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The experiment</p>
+      <h2>We are running this in public. You can watch it before you pay.</h2>
+      <p class="lede" style="margin-bottom:0">Most AI tools ask for trust. This one asks for a scoreboard. We give 10 micro-SaaS founders an AI growth employee for 30 days. Every post, lead, and dollar is published. If it does not work, the scoreboard says so.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="num">WEEK 1</div><h3>Set the baseline</h3><p>Traffic, followers, email list, MRR. No promises. The employee gets access to the public parts of the business.</p></div>
+      <div class="card"><div class="num">WEEK 2-3</div><h3>Ship daily</h3><p>3 posts a day, 1 SEO page a week, 50 leads a week. The founder approves or rejects every action.</p></div>
+      <div class="card"><div class="num">WEEK 4</div><h3>Publish the result</h3><p>What worked, what failed, what it cost. The full report is public. The next cohort pays.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The math</p>
+      <h2>Agencies sell hours. This sells output.</h2>
+    </div>
+    <table class="compare">
+      <thead><tr><th>What you get</th><th>Growth agency</th><th>Freelancer stack</th><th>AI growth employee</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly cost</td><td class="bad">$2,000 to $5,000</td><td>$400 to $1,200</td><td class="good">$99</td></tr>
+        <tr><td>Time to start</td><td class="bad">2 to 4 weeks</td><td>1 to 2 weeks</td><td class="good">1 day</td></tr>
+        <tr><td>Posts per day</td><td>1 to 2</td><td>0 to 1</td><td class="good">3</td></tr>
+        <tr><td>SEO pages per week</td><td>0 to 1</td><td>0 to 1</td><td class="good">1</td></tr>
+        <tr><td>Leads per week</td><td>20 to 50</td><td>10 to 30</td><td class="good">50</td></tr>
+        <tr><td>You approve every action</td><td class="bad">No</td><td class="bad">Sometimes</td><td class="good">Yes</td></tr>
+        <tr><td>Public proof</td><td class="bad">Case studies</td><td class="bad">Testimonials</td><td class="good">Live scoreboard</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Pricing</p>
+      <h2>Start with the experiment. Keep it if it works.</h2>
+    </div>
+    <div class="price">
+      <div class="plan">
+        <h3>The 14-day experiment</h3>
+        <div class="amount">$0 <span>for the first 10</span></div>
+        <ul>
+          <li>Content employee</li>
+          <li>1 SEO page</li>
+          <li>50 leads a week</li>
+          <li>Public scoreboard entry</li>
+          <li>30-minute weekly review</li>
+        </ul>
+        <a class="btn ghost" href="#apply">Apply for the cohort</a>
+      </div>
+      <div class="plan featured">
+        <h3>The growth employee</h3>
+        <div class="amount">$99 <span>per month</span></div>
+        <ul>
+          <li>Everything in the experiment</li>
+          <li>3 posts a day</li>
+          <li>1 SEO page a week</li>
+          <li>50 qualified leads a week</li>
+          <li>Inbox triage and follow-up drafts</li>
+          <li>Weekly numbers report</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a class="btn" href="#apply">Start after the experiment</a>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:16px">Setup is free for the first cohort. After that, a $499 setup covers the integrations and the first week of tuning.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Questions</p>
+      <h2>What founders ask before they hand over the keys</h2>
+    </div>
+    <details><summary>Does it post without my approval?</summary><p>No. Every post, email, and lead gets queued for one-click approval. You can auto-approve after the first two weeks if you trust the output. You keep the keys.</p></details>
+    <details><summary>Will it sound like me?</summary><p>It learns from your best posts, your changelog, and your support replies. The first 20 posts are drafts. You edit them. The voice improves with every approval.</p></details>
+    <details><summary>What if my product is boring?</summary><p>Boring products are easier. The employee writes about the problem, the customer, and the work. It does not need a viral product. It needs a clear buyer.</p></details>
+    <details><summary>Do I need to give it my passwords?</summary><p>No. It uses read-only access to your public content and a shared inbox with scoped permissions. You can revoke access at any time.</p></details>
+    <details><summary>What happens after 30 days?</summary><p>You get the full report. If the numbers are good, you can keep the employee for $99 a month. If they are not, you walk away. The report stays public.</p></details>
+    <details><summary>Why $99?</summary><p>Because the alternative is a $2,000 agency retainer or 10 hours a week of your own time. The first version is narrow on purpose. It does three jobs, not twenty.</p></details>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
+    <div>
+      <p class="kicker">Apply</p>
+      <h2 style="font-size:44px">10 founders. 30 days. One public scoreboard.</h2>
+      <p class="lede">Tell us about the product and the buyer. If it is a fit, we start with a 14-day free experiment. No card. No lock-in.</p>
+      <p class="tiny">The first cohort is free because the scoreboard needs real data. After that, the price is $99 a month.</p>
+    </div>
+    <form class="form" id="apply-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
+      <h3>Apply for the first cohort</h3>
+      <p>Replace this form action with your Tally or Formspree endpoint before launch.</p>
+      <label for="name">Your name</label>
+      <input id="name" name="name" required>
+      <label for="product">Product URL</label>
+      <input id="product" name="product" type="url" placeholder="https://" required>
+      <label for="mrr">Current MRR</label>
+      <select id="mrr" name="mrr">
+        <option>$0 to $500</option>
+        <option>$500 to $2,000</option>
+        <option>$2,000 to $10,000</option>
+        <option>$10,000 or more</option>
+      </select>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+      <button class="btn" type="submit">Apply for the cohort</button>
+      <div class="toast" id="toast">Thanks. Your application is queued. Replace this form action with your Tally or Formspree endpoint before launch.</div>
+    </form>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="foot">
+    <span>Growth Employee. A validation artifact, not a live service.</span>
+    <span>Scoreboard numbers are placeholders until the experiment starts.</span>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('apply-form');
+  const toast = document.getElementById('toast');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    toast.style.display = 'block';
+    form.querySelector('button').textContent = 'Application received';
+    form.querySelector('button').disabled = true;
+  });
+</script>
+</body>
+</html>
