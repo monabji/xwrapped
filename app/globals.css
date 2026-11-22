@@ -190,11 +190,9 @@ input {
 
 @keyframes revealUp {
   from {
-    opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(20px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -213,7 +211,6 @@ input {
   }
   .reveal,
   .reveal-slow {
-    opacity: 1 !important;
     transform: none !important;
   }
 }

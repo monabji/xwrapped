@@ -67,8 +67,8 @@ export function StoryPage({ stats }: { stats: Stats }) {
   } = stats;
 
   const headlineValue = topPostsCount > 0 ? likesOnTopPosts : stats.followers;
-  const headlineLabel = topPostsCount > 0 ? "likes on top posts" : "followers";
   const limited = stats.source.degraded || topPostsCount < 5;
+  const headlineLabel = topPostsCount > 0 ? (limited ? "likes on public posts" : "likes on top posts") : "followers";
   const shareText =
     topPostsCount > 0
       ? `@${handle}'s X Wrapped: ${formatHeadline(likesOnTopPosts)} likes on ${limited ? "public posts" : "top posts"}${score.value !== null ? `, ${score.value}/100 activity` : ""}.`
@@ -112,7 +112,7 @@ export function StoryPage({ stats }: { stats: Stats }) {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted">
-            <span>{topPostsCount > 0 ? `${formatCompact(likesOnTopPosts)} likes on top posts` : `${formatNumber(stats.followers)} followers`}</span>
+            <span>{topPostsCount > 0 ? `${formatCompact(likesOnTopPosts)} likes on ${limited ? "public posts" : "top posts"}` : `${formatNumber(stats.followers)} followers`}</span>
             <span className="text-line">•</span>
             <span>{formatNumber(stats.followers)} followers</span>
             <span className="text-line">•</span>
@@ -154,7 +154,7 @@ export function StoryPage({ stats }: { stats: Stats }) {
                 ) : null}
                 <div className="mt-7 grid grid-cols-2 gap-3">
                   <MiniStat label="Exact likes" value={formatNumber(likesOnTopPosts)} />
-                  <MiniStat label="Top posts read" value={formatNumber(topPostsCount)} />
+                  <MiniStat label={limited ? "Public posts read" : "Top posts read"} value={formatNumber(topPostsCount)} />
                 </div>
               </>
             ) : (
@@ -279,10 +279,11 @@ export function StoryPage({ stats }: { stats: Stats }) {
       <section className="border-b border-line/50">
         <div className="container-narrow py-14 sm:py-20">
           <div className="reveal">
-            <SectionLabel index="04">Your #1 post of all time</SectionLabel>
+            <SectionLabel index="04">{limited ? "Your top public post" : "Your #1 post of all time"}</SectionLabel>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
-              The single most-liked public post we could see. Ever, not just this
-              year.
+              {limited
+                ? "The most-liked post among the public posts we could read."
+                : "The single most-liked public post we could see. Ever, not just this year."}
             </p>
             <div className="mt-6">
               <StoryPost stats={stats} />
@@ -308,10 +309,10 @@ export function StoryPage({ stats }: { stats: Stats }) {
                     {bestYear?.year ?? "—"}
                   </div>
                   <div className="mt-2 text-sm text-muted">
-                    {bestYear ? `${formatCompact(bestYear.likes)} likes on top posts` : "No dated posts available"}
+                    {bestYear ? `${formatCompact(bestYear.likes)} likes on ${limited ? "public posts" : "top posts"}` : "No dated posts available"}
                   </div>
                   <p className="mt-5 text-xs leading-relaxed text-muted/70">
-                    Measured by likes across the dated posts in your highlights set.
+                    Measured by likes across the dated public posts in this card.
                   </p>
                 </div>
               </div>
@@ -393,8 +394,8 @@ export function StoryPage({ stats }: { stats: Stats }) {
             </div>
 
             <p className="mt-5 text-xs leading-relaxed text-muted">
-              Share of your top posts by format. Image includes photos, video
-              includes moving posts, link means the post carried a URL.
+              Share of the public posts in this card by format. Image includes
+              photos, video includes moving posts, link means the post carried a URL.
             </p>
           </div>
         </div>
@@ -411,8 +412,8 @@ export function StoryPage({ stats }: { stats: Stats }) {
               </div>
               <div className="max-w-xs text-sm leading-relaxed text-muted sm:text-right">
                 {obsession
-                  ? "The word you used most across your top posts. Stopwords removed, no cherry-picking."
-                  : "Not enough repeated words in the highlights set to name one honestly."}
+                  ? "The word you used most across the public posts in this card. Stopwords removed, no cherry-picking."
+                  : "Not enough repeated words in the public posts we could read to name one honestly."}
               </div>
             </div>
           </div>
@@ -471,7 +472,7 @@ export function StoryPage({ stats }: { stats: Stats }) {
                   alt={`@${handle}'s X Wrapped card`}
                   width={1080}
                   height={1350}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   className="relative w-full rounded-2xl border border-line bg-[#070707] shadow-2xl"
                 />

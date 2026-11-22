@@ -122,7 +122,7 @@ export function HandleForm({
             error ? "opacity-100" : "opacity-0"
           }`}
         >
-          {error ?? "Placeholder"}
+          {error ?? ""}
         </p>
         <p className="hidden shrink-0 text-xs text-muted/80 sm:block">
           Free · No login · 10 seconds

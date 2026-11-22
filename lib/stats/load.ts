@@ -55,6 +55,17 @@ export async function loadStats(rawHandle: string, options: { bypassCache?: bool
 
   const stats = computeStats({ profile, posts, recentPosts: recent });
   stats.source.degraded = degraded;
+  if (highlights.length < 5 && stats.score.label !== "new" && stats.score.label !== "quiet") {
+    // Recent posts are not a like-for-like stand-in for the all-time
+    // highlights set, so do not rank against a top-post corpus.
+    stats.score = {
+      ...stats.score,
+      value: null,
+      percentile: null,
+      label: "unscored",
+      note: "The highlights set was unavailable, so this account was not ranked. Try again later.",
+    };
+  }
   if (degraded) {
     stats.coverage.note =
       highlights.length === 0

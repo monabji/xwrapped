@@ -1,7 +1,9 @@
+import React from "react";
 import { ImageResponse } from "next/og";
 import type { CardFormat, Stats } from "@/lib/types";
 import { FOOTNOTE, SITE } from "@/lib/copy/site";
 import { formatDate, formatHeadline, formatNumber } from "@/lib/format";
+import { storyLine } from "@/lib/copy/templates";
 import { loadCardFonts } from "@/lib/card/fonts";
 
 export type CardRenderInput = {
@@ -178,7 +180,7 @@ function StatCell({
         justifyContent: "space-between",
         border: `1px solid ${COLORS.line}`,
         borderRadius: 20,
-        padding: tall ? "22px 24px" : "16px 20px",
+        padding: tall ? "18px 22px" : "12px 18px",
         background: COLORS.panel,
       }}
     >
@@ -196,7 +198,7 @@ function StatCell({
       <div
         style={{
           display: "flex",
-          fontSize: tall ? 34 : 30,
+          fontSize: tall ? 30 : 26,
           fontWeight: 800,
           letterSpacing: "-0.03em",
           lineHeight: 1.1,
@@ -242,7 +244,7 @@ function ScoreBlock({ stats, compact }: { stats: Stats; compact: boolean }) {
       </div>
 
       {scored ? (
-        <>
+        <div style={{ display: "flex", flexDirection: "column", width: "100%" }}>
           <div style={{ display: "flex", alignItems: "flex-end" }}>
             <div
               style={{
@@ -291,7 +293,7 @@ function ScoreBlock({ stats, compact }: { stats: Stats; compact: boolean }) {
           <div style={{ display: "flex", fontSize: 17, lineHeight: 1.35, color: COLORS.text }}>
             More active than {score.percentile}% of similar-sized accounts
           </div>
-        </>
+        </div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", width: "100%" }}>
           <div
@@ -318,7 +320,7 @@ function ScoreBlock({ stats, compact }: { stats: Stats; compact: boolean }) {
               ? "Under 30 days old, so no ranking yet."
               : score.label === "quiet"
                 ? "Fewer than 5 top posts to rank."
-                : "This follower tier is still filling in."}
+                : "Not enough public data to rank."}
           </div>
         </div>
       )}
@@ -367,15 +369,15 @@ function TopPost({
         flexDirection: "column",
         border: `1px solid ${COLORS.line}`,
         borderRadius: 24,
-        padding: tall ? 28 : 24,
+        padding: tall ? 24 : 20,
         background: COLORS.panel,
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <Avatar stat={stats} data={avatarData} size={tall ? 52 : 46} />
+        <Avatar stat={stats} data={avatarData} size={tall ? 48 : 44} />
         <div style={{ display: "flex", flexDirection: "column", marginLeft: 12, flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center" }}>
-            <div style={{ display: "flex", fontSize: tall ? 24 : 22, fontWeight: 700 }}>
+            <div style={{ display: "flex", fontSize: tall ? 22 : 21, fontWeight: 700 }}>
               {truncate(stats.name, 28)}
             </div>
             {stats.verified ? <Verified size={tall ? 20 : 18} /> : null}
@@ -392,28 +394,28 @@ function TopPost({
       <div
         style={{
           display: "flex",
-          fontSize: tall ? 27 : 25,
+          fontSize: tall ? 25 : 23,
           lineHeight: 1.42,
           color: COLORS.text,
-          marginTop: 16,
+          marginTop: 12,
           overflow: "hidden",
-          maxHeight: mediaData ? (tall ? 120 : 96) : tall ? 210 : 168,
+          maxHeight: mediaData ? (tall ? 110 : 76) : tall ? 190 : 150,
         }}
       >
-        {truncate(post.text, mediaData ? (tall ? 200 : 150) : tall ? 360 : 300)}
+        {truncate(post.text, mediaData ? (tall ? 170 : 115) : tall ? 320 : 280)}
       </div>
 
       {mediaData ? (
         <img
           src={mediaData}
           width={tall ? 880 : 900}
-          height={tall ? 300 : 220}
+          height={tall ? 260 : 160}
           style={{
             width: "100%",
-            height: tall ? 300 : 220,
+            height: tall ? 260 : 160,
             borderRadius: 16,
             objectFit: "cover",
-            marginTop: 16,
+            marginTop: 12,
             border: `1px solid ${COLORS.line}`,
           }}
         />
@@ -423,8 +425,8 @@ function TopPost({
         style={{
           display: "flex",
           alignItems: "center",
-          marginTop: tall ? 18 : 14,
-          paddingTop: 14,
+          marginTop: tall ? 14 : 10,
+          paddingTop: 10,
           borderTop: `1px solid ${COLORS.line}`,
         }}
       >
@@ -449,15 +451,18 @@ function TopPost({
   );
 }
 
-function Footer({ tall }: { tall: boolean }) {
+function Footer({ tall, pad }: { tall: boolean; pad: number }) {
   return (
     <div
       style={{
+        position: "absolute",
+        left: pad,
+        right: pad,
+        bottom: pad,
         display: "flex",
         flexDirection: "column",
         borderTop: `1px solid ${COLORS.line}`,
-        paddingTop: tall ? 24 : 18,
-        marginTop: "auto",
+        paddingTop: tall ? 20 : 12,
       }}
     >
       <div style={{ display: "flex", alignItems: "flex-start" }}>
@@ -508,7 +513,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
   const tall = format === "9x16";
   const width = 1080;
   const height = tall ? 1920 : 1350;
-  const pad = tall ? 64 : 56;
+  const pad = tall ? 56 : 48;
   const contentWidth = width - pad * 2;
   const cellWidth = Math.floor((contentWidth - 16) / 2);
 
@@ -522,9 +527,13 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
       : "FOLLOWERS";
   const headlineSub =
     stats.topPostsCount > 0
-      ? `${formatNumber(stats.likesOnTopPosts)} likes across ${formatNumber(
-          stats.topPostsCount,
-        )} ${stats.topPostsCount === 1 ? "public post" : "of your most-liked posts"}`
+      ? limited
+        ? `${formatNumber(stats.likesOnTopPosts)} likes across ${formatNumber(
+            stats.topPostsCount,
+          )} ${stats.topPostsCount === 1 ? "public post" : "public posts"}`
+        : `${formatNumber(stats.likesOnTopPosts)} likes across ${formatNumber(
+            stats.topPostsCount,
+          )} of your most-liked posts`
       : `${formatNumber(stats.followers)} followers · exact profile total`;
 
   return (
@@ -606,7 +615,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
         </div>
       </div>
       {/* Profile */}
-      <div style={{ display: "flex", alignItems: "center", marginTop: tall ? 40 : 32 }}>
+      <div style={{ display: "flex", alignItems: "center", marginTop: tall ? 32 : 24 }}>
         <Avatar stat={stats} data={avatarData} size={tall ? 104 : 92} />
         <div style={{ display: "flex", flexDirection: "column", marginLeft: 20, flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center" }}>
@@ -642,7 +651,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
       </div>
 
       {/* Headline */}
-      <div style={{ display: "flex", flexDirection: "column", marginTop: tall ? 44 : 34 }}>
+      <div style={{ display: "flex", flexDirection: "column", marginTop: tall ? 32 : 24 }}>
         <div
           style={{
             display: "flex",
@@ -657,7 +666,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
         <div
           style={{
             display: "flex",
-            fontSize: tall ? 150 : 128,
+            fontSize: tall ? 140 : 108,
             fontWeight: 900,
             letterSpacing: "-0.065em",
             lineHeight: 0.95,
@@ -682,7 +691,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
       <div
         style={{
           display: "flex",
-          marginTop: tall ? 40 : 32,
+          marginTop: tall ? 32 : 24,
           alignItems: "flex-start",
           justifyContent: "space-between",
         }}
@@ -731,7 +740,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
       </div>
 
       {/* Top post */}
-      <div style={{ display: "flex", flexDirection: "column", marginTop: tall ? 36 : 30 }}>
+      <div style={{ display: "flex", flexDirection: "column", marginTop: tall ? 28 : 22 }}>
         <div
           style={{
             display: "flex",
@@ -759,7 +768,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
       </div>
 
       {/* Stat grid */}
-      <div style={{ display: "flex", marginTop: tall ? 32 : 24 }}>
+      <div style={{ display: "flex", marginTop: tall ? 28 : 14 }}>
         <StatCell
           label="BEST YEAR"
           value={stats.bestYear ? String(stats.bestYear.year) : "—"}
@@ -781,7 +790,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
         />
       </div>
 
-      <div style={{ display: "flex", marginTop: 16 }}>
+      <div style={{ display: "flex", marginTop: 12 }}>
         <div
           style={{
             width: cellWidth,
@@ -831,7 +840,9 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
           value={stats.obsession ? `“${stats.obsession}”` : "—"}
           sub={
             stats.obsession
-              ? "Most-used word in your top posts"
+              ? limited
+                ? "Most-used word in public posts"
+                : "Most-used word in your top posts"
               : "Not enough repeated words"
           }
           width={cellWidth}
@@ -863,7 +874,82 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
         </div>
       ) : null}
 
-      <Footer tall={tall} />
+      {!tall && !mediaData ? (
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", marginTop: 16 }}>
+            <StatCell
+              label="LIFETIME POSTS"
+              value={formatHeadline(stats.lifetimePosts)}
+              width={cellWidth}
+              tall={false}
+            />
+            <div style={{ display: "flex", width: 16 }} />
+            <StatCell
+              label="FOLLOWING"
+              value={formatHeadline(stats.following)}
+              width={cellWidth}
+              tall={false}
+            />
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              marginTop: 16,
+              border: `1px solid ${COLORS.line}`,
+              borderRadius: 20,
+              padding: "16px 20px",
+              background: COLORS.panel,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                fontSize: 13,
+                fontWeight: 700,
+                letterSpacing: "0.16em",
+                color: COLORS.muted,
+              }}
+            >
+              THE SHORT VERSION
+            </div>
+            <div style={{ display: "flex", fontSize: 22, fontWeight: 800, marginTop: 5 }}>
+              {storyLine(stats.archetype.id)}
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {tall ? (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            marginTop: 16,
+            border: `1px solid ${COLORS.line}`,
+            borderRadius: 20,
+            padding: "18px 24px",
+            background: COLORS.panel,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              fontSize: 14,
+              fontWeight: 700,
+              letterSpacing: "0.16em",
+              color: COLORS.muted,
+            }}
+          >
+            THE SHORT VERSION
+          </div>
+          <div style={{ display: "flex", fontSize: 24, fontWeight: 800, marginTop: 6 }}>
+            {storyLine(stats.archetype.id)}
+          </div>
+        </div>
+      ) : null}
+
+      <Footer tall={tall} pad={pad} />
     </div>
   );
 }
