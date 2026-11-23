@@ -25,14 +25,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   } as const;
 
   if (!handle) {
-    return { title: "Handle not found", robots: noindex };
+    // Throwing here (before the RSC stream starts) lets Next return a real 404.
+    notFound();
   }
 
   let stats: Stats | null = null;
   try {
     stats = await loadStats(handle);
-  } catch {
-    // Metadata must never block the page. The page renders the real error.
+  } catch (error) {
+    if (isXError(error) && (error.code === "not_found" || error.code === "invalid_handle")) {
+      notFound();
+    }
+    // Metadata must never block the page for an upstream wobble.
   }
 
   const title = stats ? `${stats.name} (@${handle})` : `@${handle}`;
