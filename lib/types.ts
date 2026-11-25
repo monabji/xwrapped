@@ -116,7 +116,7 @@ export type Stats = {
   };
   source: {
     profile: "fxtwitter" | "x-ssr";
-    topPosts: "syndication";
+    topPosts: "syndication" | "recent" | "none";
     degraded: boolean;
   };
   generatedAt: string;

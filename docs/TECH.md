@@ -124,7 +124,9 @@ type Stats = {
 
 ## Activity score
 
-Reference corpus: 300 accounts sampled across five follower buckets (`<1k`, `1k–10k`, `10k–100k`, `100k–1M`, `1M+`), 60 per bucket, generated once from public top-account lists and frozen in `corpus/snapshot.json`. Each row stores bucket, followers, lifetime posts, account age, and aggregate top-post metrics.
+Reference corpus: up to 300 accounts sampled across five follower buckets (`<1k`, `1k–10k`, `10k–100k`, `100k–1M`, `1M+`), 60 per bucket, generated from public account lists and frozen in `corpus/snapshot.json`. Each row stores bucket, followers, lifetime posts, account age, and aggregate top-post metrics.
+
+The seed is resumable (`npm run corpus`) because the highlights endpoint throttles. A tier needs at least 12 real rows before it is scored; the card and story page display the actual sample size. Never pad a thin tier with synthetic rows.
 
 Score components, z-scored **within bucket**:
 

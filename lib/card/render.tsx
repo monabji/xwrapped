@@ -920,7 +920,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
         </div>
       ) : null}
 
-      {tall ? (
+      {tall && !mediaData ? (
         <div
           style={{
             display: "flex",
@@ -946,6 +946,24 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
           <div style={{ display: "flex", fontSize: 24, fontWeight: 800, marginTop: 6 }}>
             {storyLine(stats.archetype.id)}
           </div>
+        </div>
+      ) : null}
+
+      {tall ? (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 120,
+            right: pad - 8,
+            display: "flex",
+            fontSize: 280,
+            fontWeight: 900,
+            letterSpacing: "-0.08em",
+            lineHeight: 1,
+            color: "rgba(231,233,234,0.035)",
+          }}
+        >
+          {stats.currentYear}
         </div>
       ) : null}
 

@@ -43,7 +43,7 @@ Two exports from one stats object:
 | Header | Avatar, display name, handle, verified state | Public profile |
 | Headline | Total likes across your top posts | The big number |
 | Archetype | One positive label derived from the numbers | Light humour |
-| Activity score | 0–100, percentile within follower tier | Against a real 300-account snapshot |
+| Activity score | 0–100, percentile within follower tier | Against a real reference snapshot; card shows the sample size |
 | Top post | Best post text/image and its likes | Ever, not just 2026 |
 | Best year | Year with the most likes among top posts | |
 | 2026 so far | Best 2026 post and its likes | Omitted if none |

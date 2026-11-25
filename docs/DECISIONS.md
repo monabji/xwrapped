@@ -40,7 +40,9 @@ Domain check, 3 Dec 2026: `xwrapped.com` is registered but on clientHold (parked
 
 ## D8 — Real reference data for the activity score
 
-The score must compare against real accounts, not a fabricated percentile. A one-time snapshot of 300 public accounts, sampled across follower tiers, is frozen as JSON. The score is a composite of lifetime output, engagement per post, and follower tier, percentiled within bucket. Expand the corpus to 1,000 later.
+The score must compare against real accounts, not a fabricated percentile. A one-time snapshot of up to 300 public accounts, sampled across follower tiers, is frozen as JSON. The score is a composite of lifetime output, engagement per post, and follower tier, percentiled within bucket. Expand the corpus to 1,000 later.
+
+**Implementation note:** the public highlights endpoint throttles, so the snapshot is seeded resumably. A tier with fewer than 12 real rows is not scored, and the UI always shows the actual sample size. The 300 target is the goal, not a reason to invent rows or percentiles.
 
 ## D9 — Deterministic copy
 

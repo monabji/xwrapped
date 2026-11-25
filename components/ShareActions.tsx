@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Download, LinkIcon, Share } from "@/components/icons";
 
 async function copyToClipboard(value: string): Promise<boolean> {
@@ -35,11 +35,18 @@ export function ShareActions({
 }) {
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
+  const [targetUrl, setTargetUrl] = useState(url);
 
-  const intent = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`;
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setTargetUrl(window.location.href.split("#")[0]);
+    }
+  }, []);
+
+  const intent = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(targetUrl)}`;
 
   async function onCopy() {
-    const ok = await copyToClipboard(url);
+    const ok = await copyToClipboard(targetUrl);
     if (ok) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
@@ -49,7 +56,7 @@ export function ShareActions({
   async function onShare() {
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
-        await navigator.share({ title: `@${handle} on X Wrapped`, text: shareText, url });
+        await navigator.share({ title: `@${handle} on X Wrapped`, text: shareText, url: targetUrl });
         setShared(true);
         window.setTimeout(() => setShared(false), 2200);
         return;
