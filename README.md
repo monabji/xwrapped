@@ -37,7 +37,7 @@ Read [docs/PRODUCT.md](docs/PRODUCT.md) before changing scope. The limitation is
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm test             # 33 unit tests (parsers, scoring, copy, limits)
+npm test             # 36 unit tests (parsers, scoring, copy, limits)
 npm run build        # production build + type check
 npm start            # serve the production build
 ```

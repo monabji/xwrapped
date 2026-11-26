@@ -518,7 +518,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
   const cellWidth = Math.floor((contentWidth - 16) / 2);
 
   const headline = stats.topPostsCount > 0 ? stats.likesOnTopPosts : stats.followers;
-  const limited = stats.source.degraded || stats.topPostsCount < 5;
+  const limited = stats.topPostsCount < 5 || stats.source.topPosts !== "syndication";
   const headlineLabel =
     stats.topPostsCount > 0
       ? limited

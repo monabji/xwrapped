@@ -40,8 +40,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const title = stats ? `${stats.name} (@${handle})` : `@${handle}`;
+  const postLabel = stats?.source.topPosts === "syndication" ? "public top posts" : "public posts";
   const description = stats
-    ? `${formatNumber(stats.likesOnTopPosts)} likes across ${stats.topPostsCount} public top posts · ${stats.archetype.name} · ${stats.score.value !== null ? `${stats.score.value}/100 activity` : "X Wrapped"}.`
+    ? stats.topPostsCount > 0
+      ? `${formatNumber(stats.likesOnTopPosts)} likes across ${formatNumber(stats.topPostsCount)} ${postLabel} · ${stats.archetype.name}${stats.score.value !== null ? ` · ${stats.score.value}/100 activity` : ""}.`
+      : `${formatNumber(stats.followers)} followers · ${stats.archetype.name} · X Wrapped.`
     : `@${handle} on X Wrapped. Real numbers, top posts, and a shareable card.`;
 
   const ogImage = `/api/og/${handle}`;
@@ -61,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `@${handle} on X Wrapped: ${stats ? formatHeadline(stats.likesOnTopPosts) : ""} likes on top posts`,
+          alt: `@${handle} on X Wrapped: ${stats ? formatHeadline(stats.likesOnTopPosts) : ""} likes on ${postLabel}`,
         },
       ],
     },

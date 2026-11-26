@@ -38,8 +38,10 @@ export async function fetchText(
       if (response.ok) return { text, status: response.status, url: response.url, headers: response.headers };
 
       lastError = new Error(`HTTP ${response.status} for ${url}`);
-      // 4xx other than 429 will not improve on retry.
-      if (response.status !== 429 && response.status < 500) {
+      // Rate limits and other 4xx will not improve on an immediate retry.
+      // The caller has a fallback (recent posts / stale cache); do not burn
+      // more of the upstream window.
+      if (response.status < 500) {
         return { text, status: response.status, url: response.url, headers: response.headers };
       }
     } catch (error) {

@@ -202,6 +202,12 @@ async function main(): Promise<void> {
       continue;
     }
 
+    if (profile.followers <= 0 || profile.lifetimePosts <= 0) {
+      console.log(`skip @${handle}: empty profile totals`);
+      seen.add(handle);
+      continue;
+    }
+
     const bucket = bucketFor(profile.followers);
     if (counts[bucket] >= TARGET_PER_BUCKET) {
       seen.add(handle);

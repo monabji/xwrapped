@@ -27,11 +27,11 @@ export default function OpenGraphImage() {
         <div
           style={{
             position: "absolute",
-            top: -260,
-            left: 300,
-            width: 760,
-            height: 760,
-            borderRadius: 380,
+            top: -320,
+            left: 120,
+            width: 1100,
+            height: 1100,
+            borderRadius: 550,
             background: "rgba(29,155,240,0.16)",
             filter: "blur(90px)",
           }}

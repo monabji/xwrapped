@@ -67,7 +67,7 @@ export function StoryPage({ stats }: { stats: Stats }) {
   } = stats;
 
   const headlineValue = topPostsCount > 0 ? likesOnTopPosts : stats.followers;
-  const limited = stats.source.degraded || topPostsCount < 5;
+  const limited = topPostsCount < 5 || stats.source.topPosts !== "syndication";
   const headlineLabel = topPostsCount > 0 ? (limited ? "likes on public posts" : "likes on top posts") : "followers";
   const shareText =
     topPostsCount > 0

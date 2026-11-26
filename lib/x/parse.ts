@@ -37,6 +37,11 @@ function decodeJsonString(value: string): string {
   }
 }
 
+function safeImage(url: string | null | undefined): string | null {
+  if (!url) return null;
+  return /^https:\/\/pbs\.twimg\.com\//.test(url) ? url : null;
+}
+
 function toIso(value: string | number | null | undefined): string | null {
   if (value === null || value === undefined || value === "") return null;
   const date = typeof value === "number" ? new Date(value) : new Date(value);
@@ -179,9 +184,12 @@ function normalizeMedia(tweet: RawSyndicationTweet): PostMedia | null {
   const type =
     media.type === "video" || media.type === "animated_gif" ? media.type : "photo";
 
+  const url = safeImage(media.media_url_https);
+  if (!url) return null;
+
   return {
     type,
-    url: media.media_url_https,
+    url,
     width: media.original_info?.width,
     height: media.original_info?.height,
     alt: media.ext_alt_text ?? undefined,
@@ -212,7 +220,7 @@ export function parseFxProfile(json: unknown, fallbackHandle: string): Profile |
   if (!handle) return null;
 
   const joined = toIso(user.joined);
-  const avatar = (user.avatar_url || "").replace("_normal.", "_400x400.");
+  const avatar = safeImage((user.avatar_url || "").replace("_normal.", "_400x400.")) ?? "";
 
   return {
     handle,
@@ -269,7 +277,7 @@ export function parseSsrProfile(html: string, fallbackHandle: string): Profile |
     handle,
     name: name.trim() || handle,
     bio: bioMatch ? decodeJsonString(bioMatch[1]) : "",
-    avatar: avatarMatch?.[0] ?? "",
+    avatar: safeImage(avatarMatch?.[0]) ?? "",
     banner: bannerMatch?.[0],
     verified: verifiedMatch?.[1] === "true",
     protected: protectedMatch?.[1] === "true",
