@@ -15,6 +15,8 @@ export type ComputeInput = {
   profile: Profile;
   posts: Post[];
   recentPosts?: Post[];
+  /** Likes from a recent public post sample, used only for the activity score. */
+  scoreSample?: { likes: number[] };
   corpus?: Corpus;
   now?: Date;
 };
@@ -139,6 +141,7 @@ export function computeStats({
   profile,
   posts,
   recentPosts = [],
+  scoreSample,
   corpus = defaultCorpus,
   now = new Date(),
 }: ComputeInput): Stats {
@@ -154,15 +157,28 @@ export function computeStats({
     sorted.length > 0 ? (sorted.filter((post) => post.isQuote).length / sorted.length) * 100 : 0;
   const obsession = topWord(sorted);
 
-  const score = computeScore({
-    followers: profile.followers,
-    following: profile.following,
-    lifetimePosts: profile.lifetimePosts,
-    accountAgeDays,
-    medianTopLikes: medianLikes,
-    topPostsCount: sorted.length,
-    corpus,
-  });
+  const scoreLikes = scoreSample?.likes ?? [];
+  const bucketRows = corpus.accounts.filter((row) => row.bucket === bucket).length;
+  const score =
+    scoreLikes.length > 0
+      ? computeScore({
+          followers: profile.followers,
+          following: profile.following,
+          lifetimePosts: profile.lifetimePosts,
+          accountAgeDays,
+          medianLikes: median(scoreLikes),
+          samplePosts: scoreLikes.length,
+          corpus,
+        })
+      : {
+          value: null,
+          percentile: null,
+          bucket,
+          label: "unscored" as const,
+          sampleSize: bucketRows,
+          samplePosts: 0,
+          note: "No recent public post sample was available, so this account was not ranked.",
+        };
 
   const features: CopyFeatures = {
     handle: profile.handle,

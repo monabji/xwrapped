@@ -6,6 +6,7 @@ import { XError } from "@/lib/x/errors";
 import { fetchProfile } from "@/lib/x/profile";
 import { fetchTopPosts } from "@/lib/x/top-posts";
 import { fetchRecentPosts } from "@/lib/x/recent";
+import { fetchScoreSample } from "@/lib/x/score-posts";
 
 const STATS_TTL = 6 * HOUR;
 
@@ -39,7 +40,10 @@ export async function loadStats(rawHandle: string, options: { bypassCache?: bool
   }
 
   const profile = await fetchProfile(handle);
-  const highlights = await fetchTopPosts(handle);
+  const [highlights, scoreSample] = await Promise.all([
+    fetchTopPosts(handle),
+    fetchScoreSample(handle),
+  ]);
 
   let recent: Post[] = [];
   let degraded = profile.stale === true || highlights.length === 0;
@@ -53,21 +57,15 @@ export async function loadStats(rawHandle: string, options: { bypassCache?: bool
     if (highlights.length < 5) degraded = true;
   }
 
-  const stats = computeStats({ profile, posts, recentPosts: recent });
+  const stats = computeStats({
+    profile,
+    posts,
+    recentPosts: recent,
+    scoreSample: scoreSample ?? undefined,
+  });
   stats.source.degraded = degraded;
   stats.source.topPosts =
     highlights.length >= 5 ? "syndication" : recent.length > 0 ? "recent" : "none";
-  if (highlights.length < 5 && stats.score.label !== "new" && stats.score.label !== "quiet") {
-    // Recent posts are not a like-for-like stand-in for the all-time
-    // highlights set, so do not rank against a top-post corpus.
-    stats.score = {
-      ...stats.score,
-      value: null,
-      percentile: null,
-      label: "unscored",
-      note: "The highlights set was unavailable, so this account was not ranked. Try again later.",
-    };
-  }
   if (degraded) {
     stats.coverage.note =
       highlights.length === 0

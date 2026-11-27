@@ -89,9 +89,9 @@ function corpusRow(handle: string, index: number): CorpusRow {
     following: 400,
     lifetimePosts: 2_000 + index * 1_000,
     accountAgeDays: 1_500 + index * 100,
-    topPostsCount: 40,
-    medianTopLikes: 100 + index * 150,
-    likesOnTopPosts: 50_000,
+    samplePosts: 40,
+    medianLikes: 100 + index * 150,
+    likesOnSample: 50_000,
     verified: index % 2 === 0,
   };
 }
@@ -117,7 +117,14 @@ describe("followerBucket", () => {
 });
 
 describe("computeStats", () => {
-  const stats = computeStats({ profile, posts, corpus, now: new Date("2026-12-03T12:00:00.000Z") });
+  const scoreSample = { likes: [120, 240, 360, 480, 600, 900] };
+  const stats = computeStats({
+    profile,
+    posts,
+    scoreSample,
+    corpus,
+    now: new Date("2026-12-03T12:00:00.000Z"),
+  });
 
   it("uses exact profile totals", () => {
     expect(stats.followers).toBe(25_000);
@@ -153,13 +160,23 @@ describe("computeStats", () => {
   });
 
   it("returns a deterministic archetype and scored activity", () => {
-    expect(stats.archetype.name).toBe(computeStats({ profile, posts, corpus }).archetype.name);
+    expect(stats.archetype.name).toBe(
+      computeStats({ profile, posts, scoreSample, corpus }).archetype.name,
+    );
     expect(stats.score.label).toBe("scored");
     expect(stats.score.value).toBeGreaterThanOrEqual(1);
     expect(stats.score.value).toBeLessThanOrEqual(99);
     expect(stats.score.percentile).toBeGreaterThanOrEqual(1);
     expect(stats.score.percentile).toBeLessThanOrEqual(99);
     expect(stats.score.sampleSize).toBe(15);
+    expect(stats.score.samplePosts).toBe(6);
+  });
+
+  it("does not pretend to score without a recent-post sample", () => {
+    const noSample = computeStats({ profile, posts, corpus });
+    expect(noSample.score.label).toBe("unscored");
+    expect(noSample.score.value).toBeNull();
+    expect(noSample.score.samplePosts).toBe(0);
   });
 
   it("keeps the honesty footnote metadata", () => {
@@ -174,8 +191,8 @@ describe("score guardrails", () => {
     following: 500,
     lifetimePosts: 12_000,
     accountAgeDays: 1_000,
-    medianTopLikes: 500,
-    topPostsCount: 20,
+    medianLikes: 500,
+    samplePosts: 20,
     corpus,
   };
 
@@ -187,7 +204,7 @@ describe("score guardrails", () => {
   });
 
   it("labels accounts with fewer than 5 top posts as quiet", () => {
-    const score = computeScore({ ...base, topPostsCount: 4 });
+    const score = computeScore({ ...base, samplePosts: 4 });
     expect(score.label).toBe("quiet");
     expect(score.value).toBeNull();
   });
@@ -200,9 +217,9 @@ describe("score guardrails", () => {
   });
 
   it("is monotonic for increasing impact, all else equal", () => {
-    const low = computeScore({ ...base, medianTopLikes: 50 }).value ?? 0;
-    const mid = computeScore({ ...base, medianTopLikes: 1_000 }).value ?? 0;
-    const high = computeScore({ ...base, medianTopLikes: 50_000 }).value ?? 0;
+    const low = computeScore({ ...base, medianLikes: 50 }).value ?? 0;
+    const mid = computeScore({ ...base, medianLikes: 1_000 }).value ?? 0;
+    const high = computeScore({ ...base, medianLikes: 50_000 }).value ?? 0;
     expect(low).toBeLessThan(mid);
     expect(mid).toBeLessThan(high);
   });

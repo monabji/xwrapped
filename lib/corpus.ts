@@ -12,8 +12,9 @@ function isRow(value: unknown): value is CorpusRow {
     typeof row.followers === "number" &&
     typeof row.lifetimePosts === "number" &&
     typeof row.accountAgeDays === "number" &&
-    typeof row.topPostsCount === "number" &&
-    typeof row.medianTopLikes === "number"
+    typeof row.samplePosts === "number" &&
+    typeof row.medianLikes === "number" &&
+    typeof row.likesOnSample === "number"
   );
 }
 

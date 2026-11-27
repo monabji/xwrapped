@@ -58,7 +58,10 @@ export type Score = {
   percentile: number | null;
   bucket: FollowerBucket;
   label: "scored" | "new" | "quiet" | "unscored";
+  /** Reference accounts in this bucket. */
   sampleSize: number;
+  /** Recent public posts in the account's own engagement sample. */
+  samplePosts: number;
   note?: string;
 };
 
@@ -131,9 +134,11 @@ export type CorpusRow = {
   following: number;
   lifetimePosts: number;
   accountAgeDays: number;
-  topPostsCount: number;
-  medianTopLikes: number;
-  likesOnTopPosts: number;
+  /** Number of recent public posts in the engagement sample. */
+  samplePosts: number;
+  /** Median likes across that sample. */
+  medianLikes: number;
+  likesOnSample: number;
   verified: boolean;
 };
 

@@ -37,11 +37,11 @@ function zScore(value: number, values: number[]): number {
 export function rowWeightedZ(row: CorpusRow, bucketRows: CorpusRow[]): number {
   const output = row.lifetimePosts / Math.max(row.accountAgeDays / 365.25, 0.5);
   const reach = Math.log10(Math.max(row.followers, 1) + 1);
-  const impact = row.medianTopLikes;
+  const impact = row.medianLikes;
 
   return (
     0.4 * zScore(output, bucketRows.map((r) => r.lifetimePosts / Math.max(r.accountAgeDays / 365.25, 0.5))) +
-    0.4 * zScore(impact, bucketRows.map((r) => r.medianTopLikes)) +
+    0.4 * zScore(impact, bucketRows.map((r) => r.medianLikes)) +
     0.2 * zScore(reach, bucketRows.map((r) => Math.log10(Math.max(r.followers, 1) + 1)))
   );
 }
@@ -56,8 +56,8 @@ export type ScoreInput = {
   following: number;
   lifetimePosts: number;
   accountAgeDays: number | null;
-  medianTopLikes: number;
-  topPostsCount: number;
+  medianLikes: number;
+  samplePosts: number;
   corpus: Corpus;
 };
 
@@ -70,7 +70,7 @@ export type ScoreInput = {
 export function computeScore(input: ScoreInput): Score {
   const bucket = followerBucket(input.followers);
   const bucketRows = input.corpus.accounts.filter(
-    (row) => row.bucket === bucket && row.topPostsCount > 0,
+    (row) => row.bucket === bucket && row.samplePosts >= 5,
   );
 
   if (input.accountAgeDays !== null && input.accountAgeDays < 30) {
@@ -80,18 +80,20 @@ export function computeScore(input: ScoreInput): Score {
       bucket,
       label: "new",
       sampleSize: bucketRows.length,
+      samplePosts: input.samplePosts,
       note: "Accounts younger than 30 days are not scored.",
     };
   }
 
-  if (input.topPostsCount < 5) {
+  if (input.samplePosts < 5) {
     return {
       value: null,
       percentile: null,
       bucket,
       label: "quiet",
       sampleSize: bucketRows.length,
-      note: "Fewer than 5 public top posts is not enough to score honestly.",
+      samplePosts: input.samplePosts,
+      note: "Fewer than 5 recent public posts is not enough to score honestly.",
     };
   }
 
@@ -102,6 +104,7 @@ export function computeScore(input: ScoreInput): Score {
       bucket,
       label: "unscored",
       sampleSize: bucketRows.length,
+      samplePosts: input.samplePosts,
       note: "The reference snapshot for this follower tier is still filling in.",
     };
   }
@@ -109,13 +112,13 @@ export function computeScore(input: ScoreInput): Score {
   const accountAgeDays = input.accountAgeDays ?? 365;
   const output = input.lifetimePosts / Math.max(accountAgeDays / 365.25, 0.5);
   const reach = Math.log10(Math.max(input.followers, 1) + 1);
-  const impact = input.medianTopLikes;
+  const impact = input.medianLikes;
 
   const zOutput = zScore(
     output,
     bucketRows.map((r) => r.lifetimePosts / Math.max(r.accountAgeDays / 365.25, 0.5)),
   );
-  const zImpact = zScore(impact, bucketRows.map((r) => r.medianTopLikes));
+  const zImpact = zScore(impact, bucketRows.map((r) => r.medianLikes));
   const zReach = zScore(reach, bucketRows.map((r) => Math.log10(Math.max(r.followers, 1) + 1)));
 
   const z = 0.4 * zOutput + 0.4 * zImpact + 0.2 * zReach;
@@ -128,6 +131,7 @@ export function computeScore(input: ScoreInput): Score {
     bucket,
     label: "scored",
     sampleSize: bucketRows.length,
+    samplePosts: input.samplePosts,
   };
 }
 

@@ -36,11 +36,11 @@ Domain check, 3 Dec 2026: `xwrapped.com` is registered but on clientHold (parked
 
 "Nothing indexed" means nothing appears in search and nothing is listed. It does not mean stateless: a page is generated on demand at `/u/<handle>` with `noindex, nofollow` and an OG image, so links unfurl as the card. `robots.txt` disallows everything.
 
-**Consequence:** no SEO traffic. Growth is image-first plus manual posting.
+**Consequence:** no SEO traffic. Growth is image-first plus manual posting. Implementation detail: `robots.txt` disallows everything for search engines, but allows known unfurl crawlers (Twitterbot, Facebook, Slack, WhatsApp, etc.) to read `/u/<handle>` and `/api/og/<handle>` so a shared link renders its card. Every generated page is still `noindex, nofollow`.
 
 ## D8 — Real reference data for the activity score
 
-The score must compare against real accounts, not a fabricated percentile. A one-time snapshot of up to 300 public accounts, sampled across follower tiers, is frozen as JSON. The score is a composite of lifetime output, engagement per post, and follower tier, percentiled within bucket. Expand the corpus to 1,000 later.
+The score must compare against real accounts, not a fabricated percentile. A one-time snapshot of up to 300 public accounts, sampled across follower tiers, is frozen as JSON. The score is a composite of lifetime output, engagement per post, and follower tier, percentiled within bucket. Engagement uses a recent public-post sample so every account gets the same measurement; all-time top posts remain the card headline. Expand the corpus to 1,000 later.
 
 **Implementation note:** the public highlights endpoint throttles, so the snapshot is seeded resumably. A tier with fewer than 12 real rows is not scored, and the UI always shows the actual sample size. The 300 target is the goal, not a reason to invent rows or percentiles.
 

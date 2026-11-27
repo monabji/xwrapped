@@ -28,7 +28,7 @@ Each entry has `content.tweet` with `created_at`, `favorite_count`, `retweet_cou
 
 Sorting is by likes, not chronological, and spans all years. It is a highlights set, not a timeline. No cursor or pagination was present in the payload; do not assume more than ~100.
 
-Use for: top post, best year, likes across top posts, posting style, most-used word, 2026 best post.
+Use for: top post, best year, likes across top posts, posting style, most-used word, 2026 best post. Not used for the activity score, which samples recent public posts instead.
 
 ### 3. Recent posts — x.com SSR
 
@@ -36,7 +36,7 @@ Use for: top post, best year, likes across top posts, posting style, most-used w
 GET https://x.com/<handle>   (browser User-Agent)
 ```
 
-Returns server-rendered HTML containing a Relay payload with ~8 recent tweets (`created_at_ms`, `favorite_count`, `retweet_count`, `reply_count`, media) and profile core fields. Useful as an enrichment and as a profile fallback; not enough for cadence.
+Returns server-rendered HTML containing a Relay payload with ~8 recent tweets (`created_at_ms`, `favorite_count`, `retweet_count`, `reply_count`, media) and profile core fields. Useful as an enrichment, a profile fallback, and the last-resort engagement sample for the activity score; not enough for cadence.
 
 No pagination found. Do not scrape at volume without caching.
 
@@ -105,33 +105,64 @@ type Stats = {
   handle: string;
   name: string;
   avatar: string;
+  bio: string;
   verified: boolean;
+  protected: boolean;
   followers: number;
   following: number;
   lifetimePosts: number;
-  accountCreated: string;
+  lifetimeLikesGiven: number | null;
+  mediaCount: number | null;
+  accountCreated: string | null;
+  accountAgeDays: number | null;
   topPostsCount: number;
   likesOnTopPosts: number;
-  topPost: { text: string; likes: number; date: string; media?: string };
-  bestYear: { year: number; likes: number };
-  best2026?: { text: string; likes: number; date: string };
+  topPost: {
+    text: string;
+    likes: number;
+    date: string;
+    url: string;
+    media: string | null;
+    mediaType: "photo" | "video" | "animated_gif" | null;
+    replies: number;
+    retweets: number;
+    quotes: number;
+  } | null;
+  bestYear: { year: number; likes: number } | null;
+  bestCurrentYear: { text: string; likes: number; date: string; url: string } | null;
+  currentYear: number;
   style: { text: number; image: number; video: number; link: number };
-  obsession: string;
-  score: { value: number; percentile: number; bucket: string };
-  archetype: string;
+  obsession: string | null;
+  score: {
+    value: number | null;
+    percentile: number | null;
+    bucket: string;
+    label: "scored" | "new" | "quiet" | "unscored";
+    sampleSize: number;
+    samplePosts: number;
+    note?: string;
+  };
+  archetype: { id: string; name: string; blurb: string };
+  coverage: { topPosts: number; recentPosts: number; note: string };
+  source: {
+    profile: "fxtwitter" | "x-ssr";
+    topPosts: "syndication" | "recent" | "none";
+    degraded: boolean;
+  };
+  generatedAt: string;
 };
 ```
 
 ## Activity score
 
-Reference corpus: up to 300 accounts sampled across five follower buckets (`<1k`, `1k–10k`, `10k–100k`, `100k–1M`, `1M+`), 60 per bucket, generated from public account lists and frozen in `corpus/snapshot.json`. Each row stores bucket, followers, lifetime posts, account age, and aggregate top-post metrics.
+Reference corpus: up to 300 accounts sampled across five follower buckets (`<1k`, `1k–10k`, `10k–100k`, `100k–1M`, `1M+`), 60 per bucket, generated from public account lists and frozen in `corpus/snapshot.json`. Each row stores bucket, followers, lifetime posts, account age, and the median likes across its recent public-post sample.
 
-The seed is resumable (`npm run corpus`) because the highlights endpoint throttles. A tier needs at least 12 real rows before it is scored; the card and story page display the actual sample size. Never pad a thin tier with synthetic rows.
+The seed is resumable (`npm run corpus`) and writes after every row. It uses recent profile statuses (with x.com SSR fallback), so it does not depend on the throttled highlights widget. A tier needs at least 12 real rows before it is scored; the card and story page display the actual sample size. Never pad a thin tier with synthetic rows.
 
 Score components, z-scored **within bucket**:
 
 1. Output — lifetime posts per year (40%).
-2. Impact — median likes per top post (40%).
+2. Impact — median likes across the recent-post sample (40%).
 3. Reach — log10(followers) (20%).
 
 Map the weighted z-score through a logistic to 0–100 and compute the percentile within the bucket. Display: `78/100 · more active than 91% of similar-sized accounts`. Round to whole numbers; never show a percentile without the bucket context.
