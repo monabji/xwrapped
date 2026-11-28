@@ -16,7 +16,7 @@ A free web tool: enter any public X handle, get a shareable year-in-review card 
 
 - **$0 recurring.** Do not introduce a paid API, paid database, or paid queue without explicit approval. Vercel free tier + free data endpoints only.
 - **Public data only.** Any handle, no auth. Do not add an OAuth flow or a "upload your archive" path to v1.
-- **No indexing.** `robots.txt` disallows all; every generated page carries `noindex, nofollow`. Share pages exist only so links unfurl; they are never listed or sitemapped.
+- **No indexing.** `robots.txt` disallows all search engines; every generated page carries `noindex, nofollow`. Known link-preview crawlers may read `/u/` and `/api/og/` so links unfurl. Share pages are never listed or sitemapped.
 - **No roasting.** Stats and light humour only. No appearance, politics, health, relationships, or personal attacks. Archetypes are positive.
 - **No X or Spotify logos.** Recreate X's UI chrome (colors, post layout, action icons) without shipping their marks. Include "Not affiliated with X Corp." in the footer.
 - **Deterministic copy.** Templates, no LLM per card. Cheap, cacheable, consistent.

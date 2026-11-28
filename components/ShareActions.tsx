@@ -28,10 +28,12 @@ export function ShareActions({
   handle,
   url,
   shareText,
+  version,
 }: {
   handle: string;
   url: string;
   shareText: string;
+  version?: string;
 }) {
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
@@ -44,6 +46,7 @@ export function ShareActions({
   }, []);
 
   const intent = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(targetUrl)}`;
+  const versionParam = version ? `&v=${encodeURIComponent(version)}` : "";
 
   async function onCopy() {
     const ok = await copyToClipboard(targetUrl);
@@ -71,7 +74,7 @@ export function ShareActions({
     <div className="flex flex-col gap-3">
       <div className="grid gap-2 sm:grid-cols-2">
         <a
-          href={`/api/card/${handle}?format=4x5&download=1`}
+          href={`/api/card/${handle}?format=4x5&download=1${versionParam}`}
           download={`xwrapped-${handle}-4x5.png`}
           className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-bold text-white transition-colors hover:bg-[#1a8cd8]"
         >
@@ -79,7 +82,7 @@ export function ShareActions({
           Download 4:5
         </a>
         <a
-          href={`/api/card/${handle}?format=9x16&download=1`}
+          href={`/api/card/${handle}?format=9x16&download=1${versionParam}`}
           download={`xwrapped-${handle}-9x16.png`}
           className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.03] px-4 text-sm font-bold text-ink transition-colors hover:border-accent/50 hover:text-accent"
         >

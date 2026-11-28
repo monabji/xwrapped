@@ -8,6 +8,7 @@ import { cardCache, HOUR } from "@/lib/cache";
 import type { CardFormat } from "@/lib/types";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
 function parseFormat(value: string | null): CardFormat {
@@ -43,7 +44,8 @@ export async function GET(
   const url = new URL(request.url);
   const format = parseFormat(url.searchParams.get("format"));
   const download = url.searchParams.get("download") === "1";
-  const key = `card:${handle}:${format}`;
+  const version = url.searchParams.get("v") ?? "default";
+  const key = `card:${handle}:${format}:${version}`;
 
   try {
     const cached = cardCache.get(key);

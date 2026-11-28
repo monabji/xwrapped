@@ -379,12 +379,13 @@ export default function HomePage() {
                     <Lock size={20} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold">No login, no storage, no trail</h3>
+                    <h3 className="text-base font-bold">No login, no account, no trail</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">
                       We never ask for OAuth or an archive upload. Handles are
                       cached as public stats for a few hours, then they expire.
-                      Pages are <span className="font-mono text-[12px] text-ink/70">noindex</span>,
-                      and the whole site is disallowed in robots.txt.
+                      Recent lookups stay in your browser only. Pages are{" "}
+                      <span className="font-mono text-[12px] text-ink/70">noindex</span>,
+                      and search engines are disallowed in robots.txt.
                     </p>
                   </div>
                 </div>

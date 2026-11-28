@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { loadStats } from "@/lib/stats/load";
+import { loadStatsCached } from "@/lib/stats/load-cached";
 import { normalizeHandle } from "@/lib/x/handle";
 import { isXError } from "@/lib/x/errors";
 import { StoryPage } from "@/components/StoryPage";
@@ -13,6 +13,8 @@ import type { Stats } from "@/lib/types";
 import { formatHeadline, formatNumber } from "@/lib/format";
 
 type PageProps = { params: Promise<{ handle: string }> };
+
+export const maxDuration = 60;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const handle = normalizeHandle((await params).handle);
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   let stats: Stats | null = null;
   try {
-    stats = await loadStats(handle);
+    stats = await loadStatsCached(handle);
   } catch (error) {
     if (isXError(error) && (error.code === "not_found" || error.code === "invalid_handle")) {
       notFound();
@@ -47,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       : `${formatNumber(stats.followers)} followers · ${stats.archetype.name} · X Wrapped.`
     : `@${handle} on X Wrapped. Real numbers, top posts, and a shareable card.`;
 
-  const ogImage = `/api/og/${handle}`;
+  const ogImage = `/api/og/${handle}${stats ? `?v=${encodeURIComponent(stats.generatedAt)}` : ""}`;
 
   return {
     title,
@@ -82,7 +84,7 @@ export default async function HandlePage({ params }: PageProps) {
   if (!handle) notFound();
 
   try {
-    const stats = await loadStats(handle);
+    const stats = await loadStatsCached(handle);
     return <StoryPage stats={stats} />;
   } catch (error) {
     if (isXError(error) && (error.code === "not_found" || error.code === "invalid_handle")) {

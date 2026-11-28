@@ -7,6 +7,7 @@ import { hit } from "@/lib/limit";
 import { ogCache, HOUR } from "@/lib/cache";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
 export async function GET(
@@ -24,7 +25,8 @@ export async function GET(
   const handle = normalizeHandle(raw);
   if (!handle) return invalidHandleResponse();
 
-  const key = `og:${handle}`;
+  const version = new URL(_request.url).searchParams.get("v") ?? "default";
+  const key = `og:${handle}:${version}`;
 
   try {
     const cached = ogCache.get(key);

@@ -249,7 +249,7 @@ function ScoreBlock({ stats, compact }: { stats: Stats; compact: boolean }) {
             <div
               style={{
                 display: "flex",
-                fontSize: compact ? 52 : 56,
+                fontSize: 48,
                 fontWeight: 800,
                 letterSpacing: "-0.05em",
                 lineHeight: 0.9,
@@ -260,7 +260,7 @@ function ScoreBlock({ stats, compact }: { stats: Stats; compact: boolean }) {
             <div
               style={{
                 display: "flex",
-                fontSize: 20,
+                fontSize: 18,
                 color: COLORS.muted,
                 marginLeft: 4,
                 marginBottom: 4,
@@ -276,8 +276,8 @@ function ScoreBlock({ stats, compact }: { stats: Stats; compact: boolean }) {
               height: 8,
               borderRadius: 4,
               background: COLORS.line,
-              marginTop: 12,
-              marginBottom: 10,
+              marginTop: 10,
+              marginBottom: 8,
             }}
           >
             <div
@@ -290,8 +290,11 @@ function ScoreBlock({ stats, compact }: { stats: Stats; compact: boolean }) {
               }}
             />
           </div>
-          <div style={{ display: "flex", fontSize: 17, lineHeight: 1.35, color: COLORS.text }}>
+          <div style={{ display: "flex", fontSize: 15, lineHeight: 1.3, color: COLORS.text }}>
             More active than {score.percentile}% of similar-sized accounts
+          </div>
+          <div style={{ display: "flex", fontSize: 12, color: COLORS.muted, marginTop: 4 }}>
+            {score.bucket} tier · {score.sampleSize} reference accounts
           </div>
         </div>
       ) : (
@@ -319,8 +322,8 @@ function ScoreBlock({ stats, compact }: { stats: Stats; compact: boolean }) {
             {score.label === "new"
               ? "Under 30 days old, so no ranking yet."
               : score.label === "quiet"
-                ? "Fewer than 5 top posts to rank."
-                : "Not enough public data to rank."}
+                ? "Fewer than 5 recent posts to rank."
+                : truncate(score.note ?? "Not enough public data to rank.", 110)}
           </div>
         </div>
       )}
@@ -783,7 +786,7 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
           sub={
             stats.bestCurrentYear
               ? formatDate(stats.bestCurrentYear.date)
-              : "No public posts this year yet"
+              : "No 2026 post in top highlights"
           }
           width={cellWidth}
           tall={tall}
@@ -891,32 +894,6 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
               tall={false}
             />
           </div>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              marginTop: 16,
-              border: `1px solid ${COLORS.line}`,
-              borderRadius: 20,
-              padding: "16px 20px",
-              background: COLORS.panel,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                fontSize: 13,
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                color: COLORS.muted,
-              }}
-            >
-              THE SHORT VERSION
-            </div>
-            <div style={{ display: "flex", fontSize: 22, fontWeight: 800, marginTop: 5 }}>
-              {storyLine(stats.archetype.id)}
-            </div>
-          </div>
         </div>
       ) : null}
 
@@ -949,23 +926,21 @@ function CardFrame({ stats, format, avatarData, mediaData }: CardRenderInput & {
         </div>
       ) : null}
 
-      {tall ? (
-        <div
-          style={{
-            position: "absolute",
-            bottom: 120,
-            right: pad - 8,
-            display: "flex",
-            fontSize: 280,
-            fontWeight: 900,
-            letterSpacing: "-0.08em",
-            lineHeight: 1,
-            color: "rgba(231,233,234,0.035)",
-          }}
-        >
-          {stats.currentYear}
-        </div>
-      ) : null}
+      <div
+        style={{
+          position: "absolute",
+          bottom: tall ? 120 : 86,
+          right: pad - 8,
+          display: "flex",
+          fontSize: tall ? 280 : 190,
+          fontWeight: 900,
+          letterSpacing: "-0.08em",
+          lineHeight: 1,
+          color: "rgba(231,233,234,0.035)",
+        }}
+      >
+        {stats.currentYear}
+      </div>
 
       <Footer tall={tall} pad={pad} />
     </div>
@@ -987,6 +962,14 @@ export function renderCard(input: CardRenderInput, format: CardFormat): ImageRes
 export function renderOg(input: CardRenderInput): ImageResponse {
   const { stats, avatarData, mediaData } = input;
   const headline = stats.topPostsCount > 0 ? stats.likesOnTopPosts : stats.followers;
+  const limited = stats.topPostsCount < 5 || stats.source.topPosts !== "syndication";
+  const headlineLabel =
+    stats.topPostsCount > 0
+      ? limited
+        ? "LIKES ON PUBLIC POSTS"
+        : "LIKES ON TOP POSTS"
+      : "FOLLOWERS";
+  const postLabel = limited ? "TOP PUBLIC POST" : "#1 POST OF ALL TIME";
 
   return new ImageResponse(
     (
@@ -1023,7 +1006,14 @@ export function renderOg(input: CardRenderInput): ImageResponse {
               X WRAPPED
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 16, color: COLORS.muted }}>{SITE.domain}</div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+            <div style={{ display: "flex", fontSize: 16, color: COLORS.muted }}>{SITE.domain}</div>
+            {limited ? (
+              <div style={{ display: "flex", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "#FFD400", marginTop: 3 }}>
+                LIMITED PUBLIC DATA
+              </div>
+            ) : null}
+          </div>
         </div>
 
         <div style={{ display: "flex", flex: 1, marginTop: 28 }}>
@@ -1040,13 +1030,15 @@ export function renderOg(input: CardRenderInput): ImageResponse {
             </div>
 
             <div style={{ display: "flex", fontSize: 14, fontWeight: 700, letterSpacing: "0.18em", color: COLORS.muted, marginTop: 24 }}>
-              LIKES ON TOP POSTS
+              {headlineLabel}
             </div>
             <div style={{ display: "flex", fontSize: 104, fontWeight: 900, letterSpacing: "-0.06em", lineHeight: 0.95 }}>
               {formatHeadline(headline)}
             </div>
             <div style={{ display: "flex", fontSize: 19, color: COLORS.muted, marginTop: 6 }}>
-              {formatNumber(headline)} · {stats.topPostsCount} top posts · {formatNumber(stats.followers)} followers
+              {stats.topPostsCount > 0
+                ? `${formatNumber(headline)} · ${formatNumber(stats.topPostsCount)} ${limited ? "public posts" : "top posts"} · ${formatNumber(stats.followers)} followers`
+                : `${formatNumber(stats.followers)} followers · exact profile total`}
             </div>
 
             <div style={{ display: "flex", alignItems: "center", marginTop: 22 }}>
@@ -1055,7 +1047,7 @@ export function renderOg(input: CardRenderInput): ImageResponse {
               </div>
               {stats.score.value !== null ? (
                 <div style={{ display: "flex", fontSize: 19, color: COLORS.muted, marginLeft: 16 }}>
-                  {stats.score.value}/100 activity
+                  {stats.score.value}/100 activity · {stats.score.bucket}
                 </div>
               ) : null}
             </div>
@@ -1063,7 +1055,7 @@ export function renderOg(input: CardRenderInput): ImageResponse {
 
           <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
             <div style={{ display: "flex", fontSize: 13, fontWeight: 700, letterSpacing: "0.16em", color: COLORS.muted, marginBottom: 8 }}>
-              #1 POST OF ALL TIME
+              {postLabel}
             </div>
             <div
               style={{

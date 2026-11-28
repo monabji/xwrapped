@@ -44,7 +44,9 @@ export async function fetchProfile(handle: string, options: LoadOptions = {}): P
     } else if (status === 404) {
       fxError = new Error("fxtwitter 404");
     } else if (status === 401 || status === 403) {
-      throw protectedAccount(handle);
+      // A block or rate limit is not proof of a protected account. Let the
+      // SSR fallback make the call.
+      fxError = new Error(`fxtwitter ${status}`);
     } else {
       fxError = new Error(`fxtwitter ${status}`);
     }
@@ -83,7 +85,7 @@ export async function fetchProfile(handle: string, options: LoadOptions = {}): P
   } catch (error) {
     if (error instanceof Error && error.name === "XError") throw error;
     if (fxError) {
-      const stale = profileCache.get(key);
+      const stale = profileCache.getStale(key);
       if (stale) return { ...stale, stale: true };
       throw upstream("We could not reach either profile source. Try again in a moment.");
     }

@@ -42,6 +42,7 @@ export function SiteHeader({
             </span>
             <Link
               href="/"
+              prefetch={false}
               className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:text-accent"
             >
               Make your own

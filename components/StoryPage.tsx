@@ -74,6 +74,7 @@ export function StoryPage({ stats }: { stats: Stats }) {
       ? `@${handle}'s X Wrapped: ${formatHeadline(likesOnTopPosts)} likes on ${limited ? "public posts" : "top posts"}${score.value !== null ? `, ${score.value}/100 activity` : ""}.`
       : `@${handle}'s X Wrapped: ${formatHeadline(stats.followers)} followers.`;
   const pageUrl = `${SITE.url}/u/${handle}`;
+  const cardVersion = stats.generatedAt;
 
   const styleRows = [
     { label: "Text", value: style.text, color: "bg-muted" },
@@ -235,7 +236,7 @@ export function StoryPage({ stats }: { stats: Stats }) {
                     </p>
                     <p className="mt-1.5 text-xs text-muted">
                       Compared within the {score.bucket} follower tier ·{" "}
-                      {score.sampleSize} reference accounts
+                      {score.sampleSize} reference accounts · {score.samplePosts} posts sampled
                     </p>
                   </>
                 ) : (
@@ -266,8 +267,8 @@ export function StoryPage({ stats }: { stats: Stats }) {
                   />
                 </div>
                 <p className="mt-3 text-[11px] leading-relaxed text-muted/70">
-                  Composite of lifetime output (40%), median likes per top post
-                  (40%), and reach (20%), z-scored inside your follower bucket.
+                  Composite of lifetime output (40%), median likes across recent
+                  public posts (40%), and reach (20%), z-scored inside your follower bucket.
                 </p>
               </div>
             ) : null}
@@ -468,7 +469,7 @@ export function StoryPage({ stats }: { stats: Stats }) {
                 <div className="absolute -inset-3 rounded-[28px] bg-accent/10 blur-xl" aria-hidden="true" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={`/api/card/${handle}?format=4x5`}
+                  src={`/api/card/${handle}?format=4x5&v=${encodeURIComponent(cardVersion)}`}
                   alt={`@${handle}'s X Wrapped card`}
                   width={1080}
                   height={1350}
@@ -480,7 +481,7 @@ export function StoryPage({ stats }: { stats: Stats }) {
             </div>
 
             <div className="mx-auto mt-7 max-w-[420px]">
-              <ShareActions handle={handle} url={pageUrl} shareText={shareText} />
+              <ShareActions handle={handle} url={pageUrl} shareText={shareText} version={cardVersion} />
             </div>
 
             <div className="mx-auto mt-6 max-w-[420px] rounded-2xl border border-line bg-[#070707] p-4">

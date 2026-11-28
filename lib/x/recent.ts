@@ -26,12 +26,12 @@ export async function fetchRecentPosts(
       retries: 1,
       revalidate: 7_200,
     });
-    if (status >= 400) return recentPostsCache.get(key) ?? [];
+    if (status >= 400) return recentPostsCache.getStale(key) ?? [];
 
     const posts = parseSsrRecentPosts(text, handle);
     if (posts.length > 0) recentPostsCache.set(key, posts, RECENT_TTL);
     return posts;
   } catch {
-    return recentPostsCache.get(key) ?? [];
+    return recentPostsCache.getStale(key) ?? [];
   }
 }

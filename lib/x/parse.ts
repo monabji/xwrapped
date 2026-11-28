@@ -143,6 +143,9 @@ export function parseSyndicationPosts(html: string, handle: string): Post[] {
     const tweet = entry?.content?.tweet;
     if (!tweet) continue;
 
+    const author = tweet.user?.screen_name?.toLowerCase();
+    if (author && author !== handle.toLowerCase()) continue;
+
     const id = String(tweet.id_str ?? "");
     if (!id || seen.has(id)) continue;
     seen.add(id);
@@ -228,7 +231,9 @@ export function parseFxProfile(json: unknown, fallbackHandle: string): Profile |
     bio: user.description || "",
     avatar,
     banner: user.banner_url,
-    verified: Boolean(user.verification?.verified || user.verification?.type),
+    verified:
+      user.verification?.verified === true ||
+      ["individual", "business", "government"].includes(user.verification?.type ?? ""),
     protected: Boolean(user.protected),
     followers: Math.max(0, user.followers ?? 0),
     following: Math.max(0, user.following ?? 0),

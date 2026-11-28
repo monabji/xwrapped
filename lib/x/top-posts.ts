@@ -24,7 +24,7 @@ export async function fetchTopPosts(handle: string, options: { bypassCache?: boo
     );
 
     if (status >= 400) {
-      const stale = topPostsCache.get(key);
+      const stale = topPostsCache.getStale(key);
       return stale ?? [];
     }
 
@@ -32,6 +32,6 @@ export async function fetchTopPosts(handle: string, options: { bypassCache?: boo
     if (posts.length > 0) topPostsCache.set(key, posts, TOP_POSTS_TTL);
     return posts;
   } catch {
-    return topPostsCache.get(key) ?? [];
+    return topPostsCache.getStale(key) ?? [];
   }
 }

@@ -12,6 +12,7 @@ export function ExampleLinks({ label = "Try one" }: { label?: string }) {
         <Link
           key={handle}
           href={`/u/${handle}`}
+          prefetch={false}
           className="rounded-full border border-line bg-white/[0.02] px-3 py-1.5 text-xs font-medium text-ink/75 transition-colors hover:border-accent/60 hover:bg-accent/10 hover:text-accent"
         >
           @{handle}
