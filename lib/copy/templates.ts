@@ -232,7 +232,7 @@ export function storyLine(archetypeId: string): string {
 
 export function scoreLine(score: Score): string {
   if (score.label === "new") return "Too new to rank. Give it a month of posts.";
-  if (score.label === "quiet") return "Not enough top posts to rank honestly yet.";
+  if (score.label === "quiet") return "Not enough recent public posts to rank honestly yet.";
   if (score.label === "unscored") return "Reference data for this tier is still filling in.";
   const value = score.value ?? 0;
   if (value >= 90) return "Top of your tier. Log off? Never.";
