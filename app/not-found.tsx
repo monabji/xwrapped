@@ -26,7 +26,7 @@ export default function NotFound() {
           </p>
 
           <div className="mt-8 w-full max-w-[500px] text-left">
-            <HandleForm autoFocus id="handle-404" />
+            <HandleForm id="handle-404" />
           </div>
           <div className="mt-4">
             <ExampleLinks label="Or try" />

@@ -48,7 +48,7 @@ export default function HomePage() {
             </p>
 
             <div className="mt-8 max-w-[540px]">
-              <HandleForm autoFocus />
+              <HandleForm />
             </div>
 
             <div className="mt-4 flex flex-col gap-3">

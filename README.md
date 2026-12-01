@@ -64,7 +64,7 @@ No environment variables, database, or credentials are required.
 
 ### Reference corpus
 
-`corpus/snapshot.json` is a frozen sample of real public accounts. The checked-in v1 snapshot has 105 accounts with at least 12 in every follower tier; the resumable script can expand it toward 60 per tier:
+`corpus/snapshot.json` is a frozen sample of real public accounts. The checked-in v1 snapshot has 100+ accounts with at least 12 in every follower tier; the resumable script can expand it toward 60 per tier:
 
 ```bash
 npm run corpus                 # target 60 accounts per follower tier
