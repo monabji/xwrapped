@@ -24,7 +24,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: UNFURLERS,
-        allow: ["/u/", "/api/og/"],
+        allow: ["/u/", "/api/og/", "/opengraph-image"],
         disallow: ["/", "/api/card/", "/api/stats/"],
       },
       {
