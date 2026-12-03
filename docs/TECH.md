@@ -157,7 +157,7 @@ type Stats = {
 
 Reference corpus: up to 300 accounts sampled across five follower buckets (`<1k`, `1k–10k`, `10k–100k`, `100k–1M`, `1M+`), 60 per bucket, generated from public account lists and frozen in `corpus/snapshot.json`. Each row stores bucket, followers, lifetime posts, account age, and the median likes across its recent public-post sample.
 
-The seed is resumable (`npm run corpus`) and writes after every row. It uses recent profile statuses (with x.com SSR fallback), so it does not depend on the throttled highlights widget. A tier needs at least 12 real rows before it is scored; the card and story page display the actual sample size. Never pad a thin tier with synthetic rows.
+The seed is resumable (`npm run corpus`) and writes after every row. It uses recent profile statuses (with x.com SSR fallback), so it does not depend on the throttled highlights widget. The checked-in starter snapshot may be below the 300-account target; expand it with the script. A tier needs at least 12 real rows before it is scored; the card and story page display the actual sample size. Never pad a thin tier with synthetic rows.
 
 Score components, z-scored **within bucket**:
 
